@@ -4,255 +4,339 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fasadestillas AS</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --black:#0f0f0e;
-  --yellow:#f5c200;
-  --yellow-dark:#c99a00;
-  --gray:#6b6b65;
-  --light:#f4f2ed;
+  --ink:#1a1a18;
+  --ink2:#3d3d3a;
+  --muted:#8a8a84;
+  --border:#e8e6e0;
+  --bg:#fafaf8;
   --white:#ffffff;
-  --border:#e0ddd5;
+  --accent:#c8a96e;
+  --accent2:#e8d9bc;
 }
-body{font-family:'Barlow',sans-serif;background:var(--white);color:var(--black);line-height:1.6;font-size:16px}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+
 .page{display:none}
 .page.active{display:block}
 
-/* NAV */
-nav{background:var(--black);padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;border-bottom:3px solid var(--yellow)}
-.nav-logo{display:flex;align-items:center;gap:12px;padding:1rem 0;cursor:pointer}
-.nav-logo-box{width:36px;height:36px;background:var(--yellow);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.nav-logo-box svg{width:22px;height:22px}
-.nav-logo-text{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--white);letter-spacing:0.02em}
-.nav-links{display:flex;gap:2rem}
-.nav-links a{color:rgba(255,255,255,0.65);font-size:14px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s;cursor:pointer;padding:8px 0;border-bottom:2px solid transparent}
-.nav-links a:hover,.nav-links a.active{color:var(--yellow);border-bottom-color:var(--yellow)}
-.nav-cta{background:var(--yellow);color:var(--black);font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:10px 20px;transition:background 0.2s;cursor:pointer;border:none;font-family:'Barlow',sans-serif}
-.nav-cta:hover{background:var(--yellow-dark)}
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(250,250,248,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;
+}
+.nav-logo{cursor:pointer;display:flex;align-items:center;gap:10px}
+.nav-logo-mark{width:28px;height:28px;border:1.5px solid var(--ink)}
+.nav-logo-mark svg{width:100%;height:100%;padding:4px}
+.nav-wordmark{font-family:'DM Serif Display',serif;font-size:17px;letter-spacing:0.01em;color:var(--ink)}
+.nav-links{display:flex;gap:2.5rem}
+.nav-links a{font-size:14px;font-weight:400;color:var(--muted);cursor:pointer;transition:color 0.2s;letter-spacing:0.01em}
+.nav-links a:hover,.nav-links a.active{color:var(--ink)}
+.nav-cta{font-size:13px;font-weight:500;color:var(--ink);border:1px solid var(--ink);padding:9px 20px;cursor:pointer;background:none;font-family:'DM Sans',sans-serif;transition:all 0.2s;letter-spacing:0.02em}
+.nav-cta:hover{background:var(--ink);color:var(--white)}
 
-/* COMMONS */
-.section-tag{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:0.75rem;display:flex;align-items:center;gap:8px}
-.section-tag::before{content:'';width:24px;height:2px;background:var(--yellow)}
-h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(34px,4vw,52px);text-transform:uppercase;line-height:1;margin-bottom:1rem;letter-spacing:-0.01em}
-.lead{font-size:18px;color:var(--gray);max-width:600px;line-height:1.7}
-.btn-primary{background:var(--yellow);color:var(--black);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:0.08em;text-transform:uppercase;padding:13px 26px;display:inline-flex;align-items:center;gap:8px;transition:background 0.2s;cursor:pointer;border:none}
-.btn-primary:hover{background:var(--yellow-dark)}
-.btn-outline{background:transparent;color:var(--black);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:11px 22px;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s;cursor:pointer;border:2px solid var(--black)}
-.btn-outline:hover{background:var(--black);color:var(--white)}
+/* ── HAMBURGER ── */
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}
+.nav-hamburger span{display:block;width:22px;height:1.5px;background:var(--ink);transition:all 0.3s}
+.nav-hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav-hamburger.open span:nth-child(2){opacity:0}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.nav-mobile{display:none;position:fixed;inset:0;top:64px;background:var(--bg);z-index:150;padding:2.5rem 2rem;flex-direction:column;gap:0}
+.nav-mobile.open{display:flex}
+.nav-mobile a{font-size:28px;font-family:'DM Serif Display',serif;color:var(--ink);padding:1.25rem 0;border-bottom:1px solid var(--border);cursor:pointer}
+.nav-mobile-cta{margin-top:2rem;font-size:15px;font-weight:500;color:var(--ink);border:1.5px solid var(--ink);padding:14px 24px;cursor:pointer;background:none;font-family:'DM Sans',sans-serif;text-align:center}
 
-/* ===== HOME PAGE ===== */
-.hero{background:var(--black);display:grid;grid-template-columns:1fr 1fr;min-height:88vh}
-.hero-content{display:flex;flex-direction:column;justify-content:center;padding:5rem 3rem 5rem 4rem}
-.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(245,194,0,0.15);border:1px solid rgba(245,194,0,0.3);color:var(--yellow);font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:6px 14px;margin-bottom:1.5rem;width:fit-content}
-.hero-tag::before{content:'';width:6px;height:6px;background:var(--yellow);display:inline-block}
-h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(52px,6vw,84px);line-height:0.95;color:var(--white);text-transform:uppercase;letter-spacing:-0.01em;margin-bottom:1.5rem}
-h1 span{color:var(--yellow)}
-.hero-lead{font-size:17px;color:rgba(255,255,255,0.65);max-width:440px;margin-bottom:2.5rem;line-height:1.7}
+/* ── COMMON ── */
+.label{font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
+.serif{font-family:'DM Serif Display',serif}
+h2{font-family:'DM Serif Display',serif;font-size:clamp(36px,4vw,52px);line-height:1.1;color:var(--ink);margin-bottom:1.25rem;font-weight:400}
+h3{font-family:'DM Serif Display',serif;font-size:24px;line-height:1.2;color:var(--ink);font-weight:400}
+.body-lg{font-size:18px;color:var(--ink2);line-height:1.75;font-weight:300}
+.body{font-size:15px;color:var(--ink2);line-height:1.75;font-weight:300}
+.btn{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;letter-spacing:0.02em;padding:13px 26px;cursor:pointer;border:none;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.btn-dark{background:var(--ink);color:var(--white)}
+.btn-dark:hover{background:var(--ink2)}
+.btn-outline{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn-outline:hover{background:var(--ink);color:var(--white)}
+.arrow{font-size:16px;transition:transform 0.2s}
+.btn:hover .arrow{transform:translateX(4px)}
+section{padding:6rem 3rem}
+
+/* ── HERO ── */
+.hero{
+  display:grid;grid-template-rows:auto auto;
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+}
+.hero-top{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:calc(100vh - 64px);
+}
+.hero-left{
+  padding:5rem 3rem;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  border-right:1px solid var(--border);
+}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:2rem}
+.hero-eyebrow-line{width:32px;height:1px;background:var(--accent)}
+.hero-h1{font-family:'DM Serif Display',serif;font-size:clamp(52px,5.5vw,78px);line-height:1;font-weight:400;color:var(--ink);margin-bottom:2rem}
+.hero-h1 em{font-style:italic;color:var(--accent)}
+.hero-desc{font-size:17px;color:var(--ink2);line-height:1.75;font-weight:300;max-width:480px;margin-bottom:3rem}
 .hero-actions{display:flex;gap:1rem;align-items:center}
-.btn-ghost{color:var(--white);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;opacity:0.65;transition:opacity 0.2s;cursor:pointer;border:none;background:none}
-.btn-ghost:hover{opacity:1}
-.btn-ghost::before{content:'';width:20px;height:1px;background:var(--white)}
-.hero-visual{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.hero-visual::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,0.025) 39px,rgba(255,255,255,0.025) 40px),repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,0.025) 39px,rgba(255,255,255,0.025) 40px)}
-.scaffold-svg{width:85%;max-width:400px;position:relative;z-index:1}
-.hero-stats{grid-column:1/-1;background:var(--yellow);display:grid;grid-template-columns:repeat(4,1fr)}
-.stat-item{padding:1.5rem 2rem;border-right:1px solid rgba(0,0,0,0.1)}
-.stat-item:last-child{border-right:none}
-.stat-number{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:38px;color:var(--black);line-height:1}
-.stat-label{font-size:11px;font-weight:700;color:rgba(0,0,0,0.55);letter-spacing:0.08em;text-transform:uppercase;margin-top:4px}
+.hero-right{
+  position:relative;overflow:hidden;
+  background:#d4cfc7;
+}
+.hero-right img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(15%);
+}
+.hero-right-caption{
+  position:absolute;bottom:1.5rem;right:1.5rem;
+  background:rgba(250,250,248,0.9);
+  padding:8px 14px;
+  font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;
+}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--border);
+}
+.hero-stat{padding:2rem 3rem;border-right:1px solid var(--border)}
+.hero-stat:last-child{border-right:none}
+.hero-stat-num{font-family:'DM Serif Display',serif;font-size:42px;color:var(--ink);line-height:1;margin-bottom:0.25rem}
+.hero-stat-label{font-size:12px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;font-weight:400}
 
-/* SERVICES SECTION ON HOME */
-.home-tjenester{background:var(--light);padding:5rem 4rem}
-.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;margin-top:3rem;background:var(--border)}
-.service-card{background:var(--white);padding:2.5rem 2rem;transition:background 0.2s;cursor:default}
-.service-card:hover{background:#fffdf4}
-.svc-icon{width:48px;height:48px;background:var(--yellow);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem}
-.svc-icon svg{width:26px;height:26px}
-.service-card h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:0.02em;margin-bottom:0.75rem}
-.service-card p{font-size:14px;color:var(--gray);line-height:1.7}
+/* ── TJENESTER ── */
+.tjenester{padding:6rem 3rem;background:var(--bg)}
+.tjenester-header{display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:start;margin-bottom:4rem}
+.tjenester-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);gap:0}
+.tjeneste-item{padding:2.5rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);transition:background 0.2s}
+.tjeneste-item:nth-child(3n){border-right:none}
+.tjeneste-item:nth-child(4),.tjeneste-item:nth-child(5),.tjeneste-item:nth-child(6){border-bottom:none}
+.tjeneste-item:hover{background:var(--white)}
+.tjeneste-num{font-size:11px;color:var(--muted);letter-spacing:0.1em;margin-bottom:1.5rem;font-weight:400}
+.tjeneste-item h3{font-size:19px;margin-bottom:0.75rem}
+.tjeneste-item p{font-size:14px;color:var(--ink2);line-height:1.7;font-weight:300}
 
-/* PROCESS */
-.process-section{padding:5rem 4rem}
-.process-steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3rem;position:relative}
-.process-steps::before{content:'';position:absolute;top:27px;left:8%;right:8%;height:2px;background:var(--border)}
-.step{padding:0 1.25rem}
-.step-num{width:56px;height:56px;background:var(--white);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--gray);position:relative;z-index:1;margin-bottom:1.25rem}
-.step.active .step-num{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
-.step h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;margin-bottom:0.5rem}
-.step p{font-size:13px;color:var(--gray);line-height:1.6}
+/* ── PROSJEKTER GRID ── */
+.prosjekter-section{padding:0 3rem 6rem;background:var(--bg)}
+.prosjekter-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem}
+.proj-masonry{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--border)}
+.proj-item{background:var(--bg);position:relative;overflow:hidden;cursor:pointer}
+.proj-item:nth-child(1){grid-column:1;grid-row:1/3}
+.proj-item-img{width:100%;aspect-ratio:3/4;overflow:hidden;background:#ccc}
+.proj-item:nth-child(1) .proj-item-img{aspect-ratio:auto;height:100%}
+.proj-item-img img{transition:transform 0.6s ease;filter:grayscale(10%)}
+.proj-item:hover .proj-item-img img{transform:scale(1.04)}
+.proj-item-body{padding:1.5rem 2rem;background:var(--white);border-top:1px solid var(--border)}
+.proj-item-meta{display:flex;justify-content:space-between;align-items:center}
+.proj-item-body h3{font-size:18px;margin-bottom:4px}
+.proj-item-body .label{margin-bottom:0.75rem;display:block}
+.proj-arrow{font-size:20px;color:var(--muted);transition:all 0.2s}
+.proj-item:hover .proj-arrow{color:var(--ink);transform:translate(3px,-3px)}
 
-/* HOME CTA BAND */
-.cta-band{background:var(--yellow);padding:4rem;display:flex;align-items:center;justify-content:space-between;gap:2rem}
-.cta-band h2{margin:0;font-size:clamp(28px,3vw,42px)}
-.cta-band p{color:rgba(0,0,0,0.6);margin-top:0.5rem;font-size:15px}
+/* ── OM OSS ── */
+.om-split{display:grid;grid-template-columns:1fr 1fr;min-height:70vh}
+.om-left{padding:6rem 3rem;display:flex;flex-direction:column;justify-content:center;background:var(--ink)}
+.om-left h2{color:var(--white)}
+.om-left .body-lg{color:rgba(255,255,255,0.6)}
+.om-facts{margin-top:3rem;display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(255,255,255,0.1)}
+.om-fact{padding:1.25rem 0;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;align-items:center}
+.om-fact-label{font-size:13px;color:rgba(255,255,255,0.45);letter-spacing:0.05em}
+.om-fact-val{font-size:15px;color:rgba(255,255,255,0.85);font-weight:300}
+.om-right{position:relative;overflow:hidden;background:#c5c0b8}
+.om-right img{width:100%;height:100%;object-fit:cover;filter:grayscale(20%)}
 
-/* ===== OM OSS PAGE ===== */
-.om-hero{background:var(--black);padding:6rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
-.om-hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(48px,5vw,72px);color:var(--white);text-transform:uppercase;line-height:0.95;margin-bottom:1.25rem}
-.om-hero .lead{color:rgba(255,255,255,0.6);font-size:17px}
-.om-hero-right{display:flex;flex-direction:column;gap:1.5rem}
-.om-stat-box{border:1px solid rgba(255,255,255,0.12);padding:1.5rem 2rem;display:flex;flex-direction:column;gap:4px}
-.om-stat-box .num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:42px;color:var(--yellow);line-height:1}
-.om-stat-box .lbl{font-size:13px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.08em;font-weight:600}
-.om-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+/* ── TEAM ── */
+.team-section{padding:6rem 3rem;background:var(--white);border-top:1px solid var(--border)}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:3rem}
+.team-card{}
+.team-photo{aspect-ratio:3/4;background:#ddd;overflow:hidden;margin-bottom:1.25rem}
+.team-photo img{filter:grayscale(20%)}
+.team-photo-placeholder{width:100%;height:100%;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.team-initials{font-family:'DM Serif Display',serif;font-size:52px;color:var(--border)}
+.team-name{font-family:'DM Serif Display',serif;font-size:20px;margin-bottom:4px}
+.team-role{font-size:12px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.75rem}
+.team-bio{font-size:13px;color:var(--ink2);line-height:1.65;font-weight:300}
 
-.om-story{padding:5rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
-.om-story h2{margin-bottom:1.5rem}
-.om-story p{color:var(--gray);line-height:1.8;margin-bottom:1.25rem;font-size:15px}
-.om-story p:last-child{margin-bottom:0}
-.om-img-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.om-img-ph{background:var(--light);border:1px solid var(--border);aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--gray);font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase}
-.om-img-ph svg{width:36px;height:36px;opacity:0.35}
-.om-img-ph.tall{grid-column:1/-1;aspect-ratio:16/6}
+/* ── VERDIER ── */
+.verdier{padding:6rem 3rem;background:var(--bg);border-top:1px solid var(--border)}
+.verdier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border);margin-top:3rem}
+.verdi{padding:2.5rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.verdi:nth-child(3n){border-right:none}
+.verdi:nth-child(4),.verdi:nth-child(5),.verdi:nth-child(6){border-bottom:none}
+.verdi-num{font-family:'DM Serif Display',serif;font-size:48px;color:var(--accent2);line-height:1;margin-bottom:1rem}
+.verdi h3{font-size:18px;margin-bottom:0.5rem}
+.verdi p{font-size:13px;color:var(--ink2);line-height:1.7;font-weight:300}
 
-.values-section{background:var(--light);padding:5rem 4rem}
-.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;margin-top:3rem;background:var(--border)}
-.value-card{background:var(--white);padding:2.5rem 2rem}
-.value-num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:48px;color:var(--yellow);line-height:1;margin-bottom:0.75rem}
-.value-card h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;margin-bottom:0.75rem}
-.value-card p{font-size:14px;color:var(--gray);line-height:1.7}
+/* ── PROSESS ── */
+.prosess{padding:6rem 3rem;background:var(--white);border-top:1px solid var(--border)}
+.prosess-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border);margin-top:3rem}
+.prosess-step{padding:2.5rem 2rem;border-right:1px solid var(--border)}
+.prosess-step:last-child{border-right:none}
+.ps-num{font-family:'DM Serif Display',serif;font-size:42px;color:var(--accent2);line-height:1;margin-bottom:1.5rem}
+.ps-title{font-size:16px;font-weight:500;color:var(--ink);margin-bottom:0.75rem;letter-spacing:0.01em}
+.ps-desc{font-size:13px;color:var(--ink2);line-height:1.7;font-weight:300}
 
-.team-section{padding:5rem 4rem}
-.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
-.team-card{border:1px solid var(--border);padding:0;overflow:hidden}
-.team-avatar{height:180px;background:var(--light);display:flex;align-items:center;justify-content:center;position:relative}
-.team-avatar-inner{width:72px;height:72px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;color:var(--black)}
-.team-info{padding:1.5rem}
-.team-info h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;margin-bottom:4px}
-.team-info .role{font-size:13px;color:var(--yellow-dark);font-weight:600;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.75rem}
-.team-info p{font-size:13px;color:var(--gray);line-height:1.6}
+/* ── CTA BAND ── */
+.cta-band{
+  background:var(--ink);
+  padding:5rem 3rem;
+  display:grid;grid-template-columns:1fr auto;
+  gap:3rem;align-items:center;
+}
+.cta-band h2{color:var(--white);margin:0}
+.cta-band .body{color:rgba(255,255,255,0.5);margin-top:0.75rem}
+.cta-band-right{display:flex;gap:1rem;flex-shrink:0}
 
-.certs-section{background:var(--black);padding:4rem}
-.certs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5px;margin-top:2.5rem;background:rgba(255,255,255,0.08)}
-.cert-item{background:var(--black);padding:2rem 1.5rem;text-align:left}
-.cert-item svg{width:32px;height:32px;margin-bottom:1rem;stroke:var(--yellow)}
-.cert-item h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;color:var(--white);margin-bottom:0.5rem}
-.cert-item p{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.6}
-
-/* ===== PROSJEKTER PAGE ===== */
-.proj-hero{background:var(--black);padding:5rem 4rem}
-.proj-hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(48px,5vw,72px);color:var(--white);text-transform:uppercase;line-height:0.95;margin-bottom:1rem}
-.proj-hero .lead{color:rgba(255,255,255,0.6);font-size:17px;max-width:600px}
-
-.proj-filters{padding:2rem 4rem;background:var(--light);border-bottom:1px solid var(--border);display:flex;gap:0.75rem;flex-wrap:wrap}
-.filter-btn{background:var(--white);border:1px solid var(--border);color:var(--gray);font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;padding:8px 18px;cursor:pointer;transition:all 0.2s;letter-spacing:0.04em;text-transform:uppercase}
-.filter-btn:hover,.filter-btn.active{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
-
-.proj-grid-section{padding:3rem 4rem 5rem}
-.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--border)}
-.proj-card{background:var(--white);cursor:pointer;transition:background 0.2s}
-.proj-card:hover{background:#fffdf4}
-.proj-card:hover .proj-card-img-ph{opacity:0.85}
-.proj-card-img-ph{background:var(--light);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;transition:opacity 0.2s;position:relative;overflow:hidden}
-.proj-card-img-ph::after{content:attr(data-label);position:absolute;top:1rem;left:1rem;background:var(--yellow);color:var(--black);font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px}
-.proj-card-img-ph svg{width:48px;height:48px;opacity:0.2}
-.proj-card-body{padding:1.5rem 1.75rem}
-.proj-card-body h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;margin-bottom:6px}
-.proj-card-meta{display:flex;gap:1rem;margin-bottom:0.75rem}
-.proj-tag{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--gray)}
-.proj-card-body p{font-size:13px;color:var(--gray);line-height:1.6}
-.proj-specs{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
-.spec{font-size:12px}
-.spec .sk{color:var(--gray);text-transform:uppercase;letter-spacing:0.05em;font-weight:600;font-size:10px;display:block}
-.spec .sv{font-weight:600;color:var(--black);font-size:13px}
-
-.proj-featured{padding:0 4rem 5rem}
-.proj-featured-inner{background:var(--black);display:grid;grid-template-columns:1fr 1fr}
-.pfeat-img{background:var(--light);min-height:400px;display:flex;align-items:center;justify-content:center;position:relative}
-.pfeat-img svg{width:80px;height:80px;opacity:0.15}
-.pfeat-img-badge{position:absolute;top:1.5rem;left:1.5rem;background:var(--yellow);color:var(--black);font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:5px 12px}
-.pfeat-content{padding:3rem}
-.pfeat-content .section-tag{color:rgba(245,194,0,0.7)}
-.pfeat-content h2{color:var(--white);font-size:clamp(28px,3vw,40px)}
-.pfeat-content p{color:rgba(255,255,255,0.6);font-size:14px;line-height:1.7;margin-top:1rem}
-.pfeat-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:2rem;background:rgba(255,255,255,0.1)}
-.pfeat-stat{padding:1.25rem 1rem;background:rgba(255,255,255,0.05)}
-.pfeat-stat .n{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px;color:var(--yellow)}
-.pfeat-stat .l{font-size:11px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.06em;font-weight:600;margin-top:2px}
-
-/* CONTACT SECTION */
-.contact-section{background:var(--light);padding:5rem 4rem}
-.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
-.contact-form{display:flex;flex-direction:column;gap:1rem}
+/* ── KONTAKT ── */
+.kontakt-hero{padding:5rem 3rem;background:var(--white);border-bottom:1px solid var(--border)}
+.kontakt-body{padding:5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;background:var(--bg)}
+.form-field{display:flex;flex-direction:column;gap:6px;margin-bottom:1.25rem}
+.form-field label{font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)}
+.form-field input,.form-field textarea,.form-field select{
+  background:var(--white);border:1px solid var(--border);
+  padding:13px 16px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:300;
+  color:var(--ink);outline:none;transition:border-color 0.2s;
+  -webkit-appearance:none;
+}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--ink)}
+.form-field textarea{resize:vertical;min-height:120px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.contact-form input,.contact-form textarea,.contact-form select{background:var(--white);border:1px solid var(--border);color:var(--black);padding:12px 16px;font-family:'Barlow',sans-serif;font-size:14px;width:100%;outline:none;transition:border-color 0.2s}
-.contact-form input:focus,.contact-form textarea:focus{border-color:var(--yellow)}
-.contact-form textarea{resize:vertical;min-height:120px}
-.contact-info{display:flex;flex-direction:column;gap:2rem}
-.ci-item{display:flex;gap:1rem;align-items:flex-start}
-.ci-icon{width:40px;height:40px;background:var(--yellow);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.ci-icon svg{width:18px;height:18px}
-.ci-text strong{display:block;font-size:16px;font-weight:600;margin-bottom:2px}
-.ci-text span{font-size:14px;color:var(--gray)}
+.contact-items{display:flex;flex-direction:column;gap:2rem;margin-top:2rem}
+.ci{display:flex;flex-direction:column;gap:4px}
+.ci-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.ci-value{font-size:16px;color:var(--ink);font-weight:300}
 
-/* FOOTER */
-footer{background:var(--black);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;border-top:2px solid var(--yellow)}
-.footer-left{display:flex;align-items:center;gap:2rem}
-.footer-logo{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;color:var(--white)}
-.footer-copy{color:rgba(255,255,255,0.3);font-size:13px}
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:2.5rem 3rem;display:flex;align-items:center;justify-content:space-between}
+.footer-left{display:flex;align-items:center;gap:3rem}
+.footer-brand{font-family:'DM Serif Display',serif;font-size:17px;color:var(--white)}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.3)}
 .footer-links{display:flex;gap:2rem}
-.footer-links a{color:rgba(255,255,255,0.4);font-size:13px;cursor:pointer;transition:color 0.2s}
-.footer-links a:hover{color:var(--yellow)}
+.footer-links a{font-size:13px;color:rgba(255,255,255,0.4);cursor:pointer;transition:color 0.2s}
+.footer-links a:hover{color:rgba(255,255,255,0.9)}
 
-/* ===== AI TILBUD CHAT ===== */
-.chat-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1000;display:none;align-items:flex-end;justify-content:flex-end;padding:1.5rem}
+/* ── CHAT ── */
+.chat-trigger{
+  position:fixed;bottom:2rem;right:2rem;z-index:300;
+  background:var(--ink);color:var(--white);
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;border:none;
+  box-shadow:0 4px 24px rgba(0,0,0,0.2);
+  transition:background 0.2s;
+}
+.chat-trigger:hover{background:var(--ink2)}
+.chat-trigger svg{width:22px;height:22px}
+.chat-overlay{position:fixed;inset:0;background:rgba(26,26,24,0.5);z-index:400;display:none;align-items:flex-end;justify-content:flex-end;padding:2rem}
 .chat-overlay.open{display:flex}
-.chat-box{width:420px;max-height:85vh;background:var(--white);display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.35)}
-.chat-header{background:var(--black);padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--yellow)}
-.chat-header-left{display:flex;align-items:center;gap:10px}
-.chat-bot-icon{width:36px;height:36px;background:var(--yellow);display:flex;align-items:center;justify-content:center}
-.chat-bot-icon svg{width:20px;height:20px}
-.chat-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;color:var(--white);text-transform:uppercase;letter-spacing:0.02em}
-.chat-subtitle{font-size:11px;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.06em}
-.chat-close{background:none;border:none;color:rgba(255,255,255,0.5);font-size:22px;cursor:pointer;line-height:1;transition:color 0.2s;padding:4px}
-.chat-close:hover{color:var(--yellow)}
-.chat-messages{flex:1;overflow-y:auto;padding:1.25rem;display:flex;flex-direction:column;gap:1rem;min-height:0}
-.chat-messages::-webkit-scrollbar{width:4px}
-.chat-messages::-webkit-scrollbar-track{background:transparent}
-.chat-messages::-webkit-scrollbar-thumb{background:var(--border)}
-.msg{max-width:88%;display:flex;flex-direction:column;gap:4px}
-.msg.bot{align-self:flex-start}
-.msg.user{align-self:flex-end}
-.msg-bubble{padding:10px 14px;font-size:14px;line-height:1.6}
-.msg.bot .msg-bubble{background:var(--light);color:var(--black);border-radius:0 8px 8px 8px}
-.msg.user .msg-bubble{background:var(--black);color:var(--white);border-radius:8px 0 8px 8px}
-.msg-time{font-size:11px;color:var(--gray)}
-.msg.user .msg-time{text-align:right}
-.chat-options{padding:0.75rem 1.25rem;display:flex;flex-wrap:wrap;gap:0.5rem;border-top:1px solid var(--border)}
-.chat-opt{background:var(--white);border:1.5px solid var(--yellow);color:var(--black);font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;padding:7px 14px;cursor:pointer;transition:all 0.15s;text-align:left}
-.chat-opt:hover{background:var(--yellow)}
-.chat-input-area{padding:1rem 1.25rem;border-top:1px solid var(--border);display:flex;gap:0.5rem}
-.chat-input{flex:1;border:1px solid var(--border);padding:10px 14px;font-family:'Barlow',sans-serif;font-size:14px;outline:none;transition:border-color 0.2s}
-.chat-input:focus{border-color:var(--yellow)}
-.chat-send{background:var(--yellow);border:none;width:40px;height:40px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s;flex-shrink:0}
-.chat-send:hover{background:var(--yellow-dark)}
-.chat-send svg{width:18px;height:18px}
-.typing{display:flex;gap:4px;padding:10px 14px;background:var(--light);border-radius:0 8px 8px 8px;width:fit-content}
-.typing span{width:7px;height:7px;background:var(--gray);border-radius:50%;animation:blink 1.2s infinite}
-.typing span:nth-child(2){animation-delay:0.2s}
-.typing span:nth-child(3){animation-delay:0.4s}
-@keyframes blink{0%,80%,100%{opacity:0.2}40%{opacity:1}}
-.estimate-box{background:var(--black);padding:1rem 1.25rem;margin-top:0.5rem}
-.estimate-box .est-label{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:6px}
-.estimate-box .est-amount{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px;color:var(--yellow)}
-.estimate-box .est-note{font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px;line-height:1.5}
+.chat-window{width:400px;max-height:80vh;background:var(--white);display:flex;flex-direction:column;border:1px solid var(--border);box-shadow:0 24px 64px rgba(0,0,0,0.15)}
+.chat-head{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.chat-head-info{display:flex;flex-direction:column;gap:2px}
+.chat-head-title{font-size:15px;font-weight:500;color:var(--ink)}
+.chat-head-sub{font-size:11px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase}
+.chat-x{background:none;border:none;font-size:20px;color:var(--muted);cursor:pointer;line-height:1;padding:2px}
+.chat-x:hover{color:var(--ink)}
+.chat-msgs{flex:1;overflow-y:auto;padding:1.5rem;display:flex;flex-direction:column;gap:1rem;min-height:0}
+.chat-msgs::-webkit-scrollbar{width:3px}
+.chat-msgs::-webkit-scrollbar-thumb{background:var(--border)}
+.cmsg{max-width:86%;display:flex;flex-direction:column;gap:3px}
+.cmsg.bot{align-self:flex-start}
+.cmsg.user{align-self:flex-end}
+.cmsg-bubble{padding:10px 14px;font-size:14px;line-height:1.6;font-weight:300}
+.cmsg.bot .cmsg-bubble{background:var(--bg);color:var(--ink);border-radius:0 12px 12px 12px}
+.cmsg.user .cmsg-bubble{background:var(--ink);color:var(--white);border-radius:12px 0 12px 12px}
+.cmsg-time{font-size:10px;color:var(--muted)}
+.cmsg.user .cmsg-time{text-align:right}
+.chat-opts{padding:0.875rem 1.25rem;display:flex;flex-wrap:wrap;gap:0.5rem;border-top:1px solid var(--border)}
+.chat-opt{background:var(--white);border:1px solid var(--border);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;padding:7px 14px;cursor:pointer;transition:all 0.15s}
+.chat-opt:hover{border-color:var(--ink);background:var(--bg)}
+.chat-input-row{padding:1rem 1.25rem;border-top:1px solid var(--border);display:flex;gap:0.75rem}
+.chat-inp{flex:1;border:1px solid var(--border);padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;font-weight:300}
+.chat-inp:focus{border-color:var(--ink)}
+.chat-send{background:var(--ink);border:none;width:42px;height:42px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.2s}
+.chat-send:hover{background:var(--ink2)}
+.chat-send svg{width:16px;height:16px;stroke:var(--white)}
+.typing-dots{display:flex;gap:4px;padding:10px 14px}
+.typing-dots span{width:6px;height:6px;background:var(--muted);border-radius:50%;animation:td 1.2s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes td{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.est-card{background:var(--bg);border:1px solid var(--border);padding:1.25rem;margin-top:4px}
+.est-card-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.est-card-amount{font-family:'DM Serif Display',serif;font-size:28px;color:var(--ink)}
+.est-card-note{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:0 1.5rem}
+  .nav-links,.nav-cta{display:none}
+  .nav-hamburger{display:flex}
+  section{padding:4rem 1.5rem}
+  .hero-top{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:4rem 1.5rem;border-right:none}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .hero-stat{padding:1.5rem}
+  .tjenester{padding:4rem 1.5rem}
+  .tjenester-header{grid-template-columns:1fr;gap:1.5rem}
+  .tjenester-grid{grid-template-columns:1fr}
+  .tjeneste-item{border-right:none !important;border-bottom:1px solid var(--border) !important}
+  .tjeneste-item:last-child{border-bottom:none !important}
+  .prosjekter-section{padding:0 1.5rem 4rem}
+  .prosjekter-header{flex-direction:column;align-items:flex-start;gap:1rem}
+  .proj-masonry{grid-template-columns:1fr}
+  .proj-item:nth-child(1){grid-row:auto}
+  .proj-item-img{aspect-ratio:4/3 !important}
+  .om-split{grid-template-columns:1fr}
+  .om-right{display:none}
+  .om-left{padding:4rem 1.5rem}
+  .team-section{padding:4rem 1.5rem}
+  .team-grid{grid-template-columns:1fr 1fr;gap:1.5rem}
+  .verdier{padding:4rem 1.5rem}
+  .verdier-grid{grid-template-columns:1fr}
+  .verdi{border-right:none !important;border-bottom:1px solid var(--border) !important}
+  .verdi:last-child{border-bottom:none !important}
+  .prosess{padding:4rem 1.5rem}
+  .prosess-grid{grid-template-columns:1fr 1fr}
+  .prosess-step:nth-child(2){border-right:none}
+  .prosess-step:nth-child(3){border-right:1px solid var(--border)}
+  .prosess-step:nth-child(3),.prosess-step:nth-child(4){border-top:1px solid var(--border)}
+  .cta-band{grid-template-columns:1fr;padding:4rem 1.5rem}
+  .cta-band-right{flex-direction:column}
+  .kontakt-hero{padding:4rem 1.5rem}
+  .kontakt-body{grid-template-columns:1fr;gap:3rem;padding:4rem 1.5rem}
+  footer{flex-direction:column;align-items:flex-start;gap:1.5rem;padding:2rem 1.5rem}
+  .footer-left{flex-direction:column;align-items:flex-start;gap:0.5rem}
+  .chat-window{width:100%;max-height:88vh}
+  .chat-overlay{padding:0;align-items:flex-end}
+}
 </style>
 </head>
 <body>
 
+<!-- NAV -->
 <nav>
   <div class="nav-logo" onclick="showPage('home')">
-    <div class="nav-logo-box">
-      <svg viewBox="0 0 22 22" fill="none" stroke="#000" stroke-width="2" stroke-linecap="square">
-        <rect x="3" y="4" width="3" height="15"/><rect x="9" y="7" width="3" height="12"/><rect x="15" y="4" width="3" height="15"/>
-        <line x1="3" y1="7" x2="18" y2="7"/><line x1="3" y1="12" x2="18" y2="12"/><line x1="3" y1="17" x2="18" y2="17"/>
-        <polyline points="1,4 11,1 21,4"/>
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 20 20" fill="none" stroke="var(--ink)" stroke-width="1.5">
+        <rect x="3" y="2" width="2.5" height="16"/><rect x="8.75" y="5" width="2.5" height="13"/>
+        <rect x="14.5" y="2" width="2.5" height="16"/>
+        <line x1="3" y1="6" x2="17" y2="6"/><line x1="3" y1="11" x2="17" y2="11"/><line x1="3" y1="16" x2="17" y2="16"/>
       </svg>
     </div>
-    <span class="nav-logo-text">Fasadestillas AS</span>
+    <span class="nav-wordmark">Fasadestillas</span>
   </div>
   <div class="nav-links">
     <a id="nav-home" class="active" onclick="showPage('home')">Hjem</a>
@@ -260,499 +344,385 @@ footer{background:var(--black);padding:2rem 2.5rem;display:flex;align-items:cent
     <a id="nav-prosjekter" onclick="showPage('prosjekter')">Prosjekter</a>
     <a id="nav-kontakt" onclick="showPage('kontakt')">Kontakt</a>
   </div>
-  <button class="nav-cta" onclick="openChat()">Be om tilbud →</button>
+  <button class="nav-cta" onclick="openChat()">Be om tilbud</button>
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
 </nav>
+<div class="nav-mobile" id="mobileMenu">
+  <a onclick="showPage('home');toggleMenu()">Hjem</a>
+  <a onclick="showPage('om');toggleMenu()">Om oss</a>
+  <a onclick="showPage('prosjekter');toggleMenu()">Prosjekter</a>
+  <a onclick="showPage('kontakt');toggleMenu()">Kontakt</a>
+  <button class="nav-mobile-cta" onclick="openChat();toggleMenu()">Be om tilbud</button>
+</div>
 
-<!-- ===== HOME ===== -->
+<!-- ══════════════ HOME ══════════════ -->
 <div id="page-home" class="page active">
   <div class="hero">
-    <div class="hero-content">
-      <div class="hero-tag">Bergensbasert stillasentreprenør siden 2015</div>
-      <h1>Stillas<br>du kan<br><span>stole på</span></h1>
-      <p class="hero-lead">Vi leverer og monterer fasadestillas til byggeprosjekter i hele Vestland. Rask levering, erfarne fagfolk og konkurransedyktige priser.</p>
-      <div class="hero-actions">
-        <button class="btn-primary" onclick="openChat()">Be om tilbud →</button>
-        <button class="btn-ghost" onclick="showPage('om')">Om oss</button>
+    <div class="hero-top">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <div class="hero-eyebrow-line"></div>
+          <span class="label">Bergen · Vestland · Siden 2015</span>
+        </div>
+        <h1 class="hero-h1">Vi bygger<br>stillasene som<br>bygger <em>Bergen</em></h1>
+        <p class="hero-desc">Fasadestillas AS leverer sikre, effektive stillasløsninger til byggeprosjekter i hele Vestland. Fra eneboligen i Fana til industrikomplekset i Laksevåg.</p>
+        <div class="hero-actions">
+          <button class="btn btn-dark" onclick="openChat()">Få tilbud på 2 minutter <span class="arrow">→</span></button>
+          <button class="btn btn-outline" onclick="showPage('prosjekter')">Se prosjekter</button>
+        </div>
       </div>
-    </div>
-    <div class="hero-visual">
-      <svg class="scaffold-svg" viewBox="0 0 400 360" fill="none">
-        <rect x="40" y="40" width="8" height="280" fill="#f5c200"/>
-        <rect x="120" y="40" width="8" height="280" fill="#f5c200"/>
-        <rect x="200" y="40" width="8" height="280" fill="#f5c200"/>
-        <rect x="280" y="40" width="8" height="280" fill="#f5c200"/>
-        <rect x="360" y="40" width="8" height="280" fill="#f5c200"/>
-        <rect x="40" y="40" width="328" height="5" fill="rgba(245,194,0,0.5)"/>
-        <rect x="40" y="110" width="328" height="5" fill="rgba(245,194,0,0.5)"/>
-        <rect x="40" y="180" width="328" height="5" fill="rgba(245,194,0,0.5)"/>
-        <rect x="40" y="250" width="328" height="5" fill="rgba(245,194,0,0.5)"/>
-        <rect x="40" y="314" width="328" height="5" fill="rgba(245,194,0,0.5)"/>
-        <rect x="42" y="105" width="326" height="10" fill="rgba(255,255,255,0.1)"/>
-        <rect x="42" y="175" width="326" height="10" fill="rgba(255,255,255,0.1)"/>
-        <rect x="42" y="245" width="326" height="10" fill="rgba(255,255,255,0.1)"/>
-        <line x1="40" y1="40" x2="120" y2="110" stroke="rgba(245,194,0,0.35)" stroke-width="2.5"/>
-        <line x1="120" y1="40" x2="40" y2="110" stroke="rgba(245,194,0,0.35)" stroke-width="2.5"/>
-        <line x1="120" y1="40" x2="200" y2="110" stroke="rgba(245,194,0,0.35)" stroke-width="2.5"/>
-        <line x1="200" y1="40" x2="120" y2="110" stroke="rgba(245,194,0,0.35)" stroke-width="2.5"/>
-        <line x1="200" y1="40" x2="280" y2="110" stroke="rgba(245,194,0,0.35)" stroke-width="2.5"/>
-        <line x1="280" y1="40" x2="200" y2="110" stroke="rgba(245,194,0,0.35)" stroke-width="2.5"/>
-        <line x1="280" y1="40" x2="360" y2="110" stroke="rgba(245,194,0,0.35)" stroke-width="2.5"/>
-        <line x1="360" y1="40" x2="280" y2="110" stroke="rgba(245,194,0,0.35)" stroke-width="2.5"/>
-        <line x1="40" y1="110" x2="120" y2="180" stroke="rgba(245,194,0,0.25)" stroke-width="2.5"/>
-        <line x1="120" y1="110" x2="40" y2="180" stroke="rgba(245,194,0,0.25)" stroke-width="2.5"/>
-        <line x1="120" y1="110" x2="200" y2="180" stroke="rgba(245,194,0,0.25)" stroke-width="2.5"/>
-        <line x1="200" y1="110" x2="120" y2="180" stroke="rgba(245,194,0,0.25)" stroke-width="2.5"/>
-        <line x1="200" y1="110" x2="280" y2="180" stroke="rgba(245,194,0,0.25)" stroke-width="2.5"/>
-        <line x1="280" y1="110" x2="200" y2="180" stroke="rgba(245,194,0,0.25)" stroke-width="2.5"/>
-        <line x1="280" y1="110" x2="360" y2="180" stroke="rgba(245,194,0,0.25)" stroke-width="2.5"/>
-        <line x1="360" y1="110" x2="280" y2="180" stroke="rgba(245,194,0,0.25)" stroke-width="2.5"/>
-        <rect x="32" y="314" width="24" height="7" fill="#f5c200" rx="1"/>
-        <rect x="112" y="314" width="24" height="7" fill="#f5c200" rx="1"/>
-        <rect x="192" y="314" width="24" height="7" fill="#f5c200" rx="1"/>
-        <rect x="272" y="314" width="24" height="7" fill="#f5c200" rx="1"/>
-        <rect x="352" y="314" width="24" height="7" fill="#f5c200" rx="1"/>
-        <g fill="rgba(255,255,255,0.45)"><circle cx="155" cy="165" r="6"/><rect x="150" y="172" width="10" height="16" rx="2"/></g>
-        <g fill="rgba(255,255,255,0.3)"><circle cx="245" cy="235" r="6"/><rect x="240" y="242" width="10" height="16" rx="2"/></g>
-      </svg>
+      <div class="hero-right">
+        <img src="https://picsum.photos/seed/scaffolding1/1200/900" alt="Fasadestillas på bygg" loading="lazy">
+        <div class="hero-right-caption">Fasadestillas · Bergen</div>
+      </div>
     </div>
     <div class="hero-stats">
-      <div class="stat-item"><div class="stat-number">10+</div><div class="stat-label">År i bransjen</div></div>
-      <div class="stat-item"><div class="stat-number">14</div><div class="stat-label">Ansatte fagfolk</div></div>
-      <div class="stat-item"><div class="stat-number">500+</div><div class="stat-label">Leverte prosjekter</div></div>
-      <div class="stat-item"><div class="stat-number">100%</div><div class="stat-label">Sertifisert og forsikret</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">10+</div><div class="hero-stat-label">År i bransjen</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">14</div><div class="hero-stat-label">Ansatte fagfolk</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">500+</div><div class="hero-stat-label">Gjennomførte prosjekter</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">10M</div><div class="hero-stat-label">Driftsinntekter 2024</div></div>
     </div>
   </div>
 
-  <div class="home-tjenester">
-    <div class="section-tag">Hva vi tilbyr</div>
-    <h2>Våre tjenester</h2>
-    <p class="lead">Komplette stillasløsninger for alle typer byggeprosjekter — fra enkle fasadejobber til store industriprosjekter i hele Vestland.</p>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="svc-icon"><svg viewBox="0 0 26 26" fill="none" stroke="#000" stroke-width="2" stroke-linecap="square"><rect x="4" y="3" width="4" height="20"/><rect x="11" y="6" width="4" height="17"/><rect x="18" y="3" width="4" height="20"/><line x1="4" y1="8" x2="22" y2="8"/><line x1="4" y1="14" x2="22" y2="14"/><line x1="4" y1="20" x2="22" y2="20"/></svg></div>
-        <h3>Fasadestillas</h3>
-        <p>Montering og demontering for rehabilitering, maling og vedlikehold. Tilpasset alle bygningsstørrelser.</p>
+  <!-- TJENESTER -->
+  <div class="tjenester">
+    <div class="tjenester-header">
+      <div>
+        <p class="label" style="margin-bottom:1rem">Tjenester</p>
+        <h2>Det vi gjør<br>best</h2>
       </div>
-      <div class="service-card">
-        <div class="svc-icon"><svg viewBox="0 0 26 26" fill="none" stroke="#000" stroke-width="2" stroke-linecap="square"><rect x="3" y="18" width="20" height="5"/><line x1="8" y1="18" x2="8" y2="3"/><line x1="18" y1="18" x2="18" y2="3"/><line x1="6" y1="8" x2="20" y2="8"/><line x1="6" y1="13" x2="20" y2="13"/><polyline points="8,3 13,1 18,3"/></svg></div>
-        <h3>Tårnstillas og rullestillas</h3>
-        <p>Mobile løsninger for innendørs og utendørs bruk. Passer til tak, høye fasader og vanskelig tilgjengelige arealer.</p>
+      <p class="body-lg">Vi leverer komplette stillasløsninger til alle typer prosjekter — fra enkle boligoppdrag til store industriprosjekter. Alltid med sikkerhet i høysetet og HMS i fokus.</p>
+    </div>
+    <div class="tjenester-grid">
+      <div class="tjeneste-item"><p class="tjeneste-num">01</p><h3>Fasadestillas</h3><p>Komplett montering og demontering for rehabilitering, maling og vedlikehold av fasader i alle størrelser og høyder.</p></div>
+      <div class="tjeneste-item"><p class="tjeneste-num">02</p><h3>Tårn- og rullestillas</h3><p>Mobile løsninger for innendørs og utendørs bruk. Passer til tak, høye fasader og vanskelig tilgjengelige arealer.</p></div>
+      <div class="tjeneste-item"><p class="tjeneste-num">03</p><h3>Utleie av materiell</h3><p>Rammestillas, rørkobling og tilbehør til profesjonelle aktører. Godt vedlikeholdt utstyr, rask levering.</p></div>
+      <div class="tjeneste-item"><p class="tjeneste-num">04</p><h3>Boligprosjekter</h3><p>Skreddersydde løsninger for boligrehabilitering, takarbeid og maleprosjekter tilpasset din tidsplan.</p></div>
+      <div class="tjeneste-item"><p class="tjeneste-num">05</p><h3>Nærings- og industribygg</h3><p>Kapasitet til store prosjekter. Erfaring fra havneanlegg, skoler, sykehus og kjøpesentre i Bergen.</p></div>
+      <div class="tjeneste-item"><p class="tjeneste-num">06</p><h3>HMS og sikkerhet</h3><p>All montering etter gjeldende norske HMS-forskrifter. Sertifiserte montører med kurs §17-4 og fallsikring.</p></div>
+    </div>
+  </div>
+
+  <!-- UTVALGTE PROSJEKTER (forside) -->
+  <div class="prosjekter-section">
+    <div class="prosjekter-header">
+      <div>
+        <p class="label" style="margin-bottom:0.5rem">Referanser</p>
+        <h2>Utvalgte prosjekter</h2>
       </div>
-      <div class="service-card">
-        <div class="svc-icon"><svg viewBox="0 0 26 26" fill="none" stroke="#000" stroke-width="2" stroke-linecap="square"><rect x="3" y="6" width="20" height="17"/><line x1="3" y1="11" x2="23" y2="11"/><line x1="11" y1="6" x2="11" y2="23"/><polyline points="3,6 13,2 23,6"/></svg></div>
-        <h3>Utleie av materiell</h3>
-        <p>Rammestillas, rørkobling og tilbehør til profesjonelle aktører. Godt vedlikeholdt utstyr med rask levering.</p>
+      <button class="btn btn-outline" onclick="showPage('prosjekter')">Se alle prosjekter <span class="arrow">→</span></button>
+    </div>
+    <div class="proj-masonry">
+      <div class="proj-item">
+        <div class="proj-item-img" style="height:100%;min-height:500px">
+          <img src="https://picsum.photos/seed/build10/900/700" alt="Marineholmen næringspark">
+        </div>
+        <div class="proj-item-body">
+          <span class="label" style="display:block;margin-bottom:0.5rem">Næring · Bergen · 2024</span>
+          <div class="proj-item-meta"><h3>Marineholmen Næringspark</h3><span class="proj-arrow">↗</span></div>
+        </div>
       </div>
-      <div class="service-card">
-        <div class="svc-icon"><svg viewBox="0 0 26 26" fill="none" stroke="#000" stroke-width="2" stroke-linecap="square"><path d="M5 21 L5 8 L13 3 L21 8 L21 21"/><rect x="10" y="14" width="6" height="7"/><line x1="3" y1="21" x2="23" y2="21"/></svg></div>
-        <h3>Boligprosjekter</h3>
-        <p>Skreddersydde løsninger for boligrehabilitering, takarbeid og maleprosjekter. Vi tilpasser oss din tidsplan.</p>
+      <div class="proj-item">
+        <div class="proj-item-img">
+          <img src="https://picsum.photos/seed/apart11/900/700" alt="Boligblokk Fantoftvegen">
+        </div>
+        <div class="proj-item-body">
+          <span class="label" style="display:block;margin-bottom:0.5rem">Bolig · Fana · 2024</span>
+          <div class="proj-item-meta"><h3>Boligblokk Fantoftvegen</h3><span class="proj-arrow">↗</span></div>
+        </div>
       </div>
-      <div class="service-card">
-        <div class="svc-icon"><svg viewBox="0 0 26 26" fill="none" stroke="#000" stroke-width="2" stroke-linecap="square"><rect x="3" y="3" width="20" height="14"/><line x1="3" y1="9" x2="23" y2="9"/><line x1="3" y1="14" x2="23" y2="14"/><line x1="10" y1="3" x2="10" y2="17"/><line x1="17" y1="3" x2="17" y2="17"/><line x1="6" y1="17" x2="6" y2="23"/><line x1="20" y1="17" x2="20" y2="23"/></svg></div>
-        <h3>Nærings- og industribygg</h3>
-        <p>Kapasitet til store prosjekter. Erfaring med havneanlegg, skoler, sykehus og kjøpesentre.</p>
-      </div>
-      <div class="service-card">
-        <div class="svc-icon"><svg viewBox="0 0 26 26" fill="none" stroke="#000" stroke-width="2" stroke-linecap="square"><circle cx="13" cy="13" r="9"/><polyline points="13,8 13,13 17,16"/><line x1="13" y1="4" x2="13" y2="1"/></svg></div>
-        <h3>HMS og sikkerhet</h3>
-        <p>All montering i henhold til norske forskrifter. Sertifiserte stillasbyggere med kurs §17-4 og fallsikring.</p>
+      <div class="proj-item">
+        <div class="proj-item-img">
+          <img src="https://picsum.photos/seed/indust12/900/700" alt="Havnelager Dokken">
+        </div>
+        <div class="proj-item-body">
+          <span class="label" style="display:block;margin-bottom:0.5rem">Havneanlegg · Bergen havn · 2022</span>
+          <div class="proj-item-meta"><h3>Havnelager Dokken</h3><span class="proj-arrow">↗</span></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="process-section">
-    <div class="section-tag">Slik jobber vi</div>
+  <!-- PROSESS -->
+  <div class="prosess">
+    <p class="label" style="margin-bottom:1rem">Slik jobber vi</p>
     <h2>Fra forespørsel til ferdig stillas</h2>
-    <div class="process-steps">
-      <div class="step active"><div class="step-num">01</div><h4>Forespørsel</h4><p>Ta kontakt via chat, telefon eller e-post. Vi svarer raskt — ofte samme dag.</p></div>
-      <div class="step"><div class="step-num">02</div><h4>Befaring</h4><p>Vi kommer til deg og vurderer prosjektet. Konkret tilbud uten skjulte kostnader.</p></div>
-      <div class="step"><div class="step-num">03</div><h4>Montering</h4><p>Sertifiserte stillasbyggere monterer raskt og ryddig, etter alle HMS-krav.</p></div>
-      <div class="step"><div class="step-num">04</div><h4>Demontering</h4><p>Vi demonterer og rydder etter oss. Du betaler kun for perioden du bruker stillaset.</p></div>
+    <div class="prosess-grid">
+      <div class="prosess-step"><div class="ps-num">01</div><div class="ps-title">Forespørsel</div><p class="ps-desc">Ta kontakt via chat, telefon eller e-post. Vi svarer raskt — ofte samme dag.</p></div>
+      <div class="prosess-step"><div class="ps-num">02</div><div class="ps-title">Befaring</div><p class="ps-desc">Vi kommer til deg og vurderer prosjektet. Konkret tilbud uten skjulte kostnader.</p></div>
+      <div class="prosess-step"><div class="ps-num">03</div><div class="ps-title">Montering</div><p class="ps-desc">Sertifiserte stillasbyggere monterer raskt og ryddig etter alle HMS-krav.</p></div>
+      <div class="prosess-step"><div class="ps-num">04</div><div class="ps-title">Demontering</div><p class="ps-desc">Vi demonterer og rydder etter oss. Du betaler kun for perioden du bruker stillaset.</p></div>
+    </div>
+  </div>
+
+  <!-- CTA BAND -->
+  <div class="cta-band">
+    <div>
+      <h2>Klar for å starte?</h2>
+      <p class="body">Få et uforpliktende prisestimat på under 2 minutter via vår tilbudsassistent.</p>
+    </div>
+    <div class="cta-band-right">
+      <button class="btn" style="background:var(--white);color:var(--ink)" onclick="openChat()">Få tilbud på 2 minutter <span class="arrow">→</span></button>
+      <button class="btn btn-outline" style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.7)" onclick="showPage('kontakt')">Kontakt oss</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ OM OSS ══════════════ -->
+<div id="page-om" class="page">
+  <div class="om-split">
+    <div class="om-left">
+      <p class="label" style="color:rgba(255,255,255,0.35);margin-bottom:1rem">Om oss</p>
+      <h2>Bergensbasert.<br>Pålitelig.<br><em style="font-style:italic;color:var(--accent)">Siden 2015.</em></h2>
+      <p class="body-lg" style="margin-top:1.25rem">Fasadestillas AS ble stiftet i januar 2015 med ett klart mål: å levere sikre, effektive og pålitelige stillasløsninger til bygg- og anleggsbransjen i Vestland.</p>
+      <div class="om-facts">
+        <div class="om-fact"><span class="om-fact-label">Stiftet</span><span class="om-fact-val">Januar 2015</span></div>
+        <div class="om-fact"><span class="om-fact-label">Ansatte</span><span class="om-fact-val">14 sertifiserte fagarbeidere</span></div>
+        <div class="om-fact"><span class="om-fact-label">Driftsinntekter 2024</span><span class="om-fact-val">10 015 000 kr</span></div>
+        <div class="om-fact"><span class="om-fact-label">Soliditet</span><span class="om-fact-val">69 % — meget god</span></div>
+        <div class="om-fact"><span class="om-fact-label">Adresse</span><span class="om-fact-val">Titlestadvegen 213, Fana</span></div>
+        <div class="om-fact"><span class="om-fact-label">Org.nr.</span><span class="om-fact-val">914 923 034</span></div>
+      </div>
+    </div>
+    <div class="om-right">
+      <img src="https://picsum.photos/seed/scaffolding1/1200/900" alt="Stillas på bygg">
+    </div>
+  </div>
+
+  <!-- HISTORIEN -->
+  <section style="background:var(--bg);border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:5rem">
+    <div>
+      <p class="label" style="margin-bottom:1rem">Vår historie</p>
+      <h2>Fra én mann<br>til Bergens<br>foretrukne<br>stillaspartner</h2>
+    </div>
+    <div>
+      <p class="body" style="margin-bottom:1.25rem">Fasadestillas AS ble etablert i januar 2015 av Ahmed Riyad Al-Musharaf, med base på Titlestadvegen i Fana, Bergen. Selskapet ble raskt kjent for sin pålitelighet og evnen til å levere raskt — uansett prosjektets størrelse.</p>
+      <p class="body" style="margin-bottom:1.25rem">I løpet av de første årene bygget vi opp en solid kundebase blant lokale håndverkere, malermestere og entreprenører i Bergensregionen. Rykte om rask responstid og godt HMS-arbeid spredte seg, og selskapet vokste jevnt og trutt.</p>
+      <p class="body">I dag er vi 14 ansatte og leverer stillasløsninger til hele Vestland. Med driftsinntekter på over 10 millioner kroner i 2024 og en soliditet på 69 %, er selskapet i en sterk finansiell posisjon for videre vekst.</p>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <div class="team-section">
+    <p class="label" style="margin-bottom:1rem">Lederteam</p>
+    <h2>Menneskene bak</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-photo">
+          <img src="https://picsum.photos/seed/man21/600/800" alt="Ahmed Riyad Al-Musharaf">
+        </div>
+        <div class="team-name serif">Ahmed Riyad Al-Musharaf</div>
+        <div class="team-role">Daglig leder og styreleder</div>
+        <p class="team-bio">Grunnlegger av Fasadestillas AS. Har bygget selskapet fra bunnen siden 2015 og ledet det til å bli en av de fremste stillasaktørene i Vestland.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-photo">
+          <img src="https://picsum.photos/seed/man22/600/800" alt="Rune Morstøl">
+        </div>
+        <div class="team-name serif">Rune Morstøl</div>
+        <div class="team-role">Styremedlem</div>
+        <p class="team-bio">Representerer Fanafjellet Holding AS i styret. Bidrar med strategisk kompetanse og nettverk i Bergensregionen.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-photo" style="background:var(--bg);display:flex;align-items:center;justify-content:center">
+          <img src="https://picsum.photos/seed/team23/600/800" alt="Fagarbeidere">
+        </div>
+        <div class="team-name serif">Driftsorganisasjonen</div>
+        <div class="team-role">14 sertifiserte fagarbeidere</div>
+        <p class="team-bio">Alle montører er sertifiserte med kurs etter §17-4 og fallsikring, og jobber etter strenge HMS-rutiner på hvert eneste oppdrag.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERDIER -->
+  <div class="verdier">
+    <p class="label" style="margin-bottom:1rem">Verdier</p>
+    <h2>Det vi tror på</h2>
+    <div class="verdier-grid">
+      <div class="verdi"><div class="verdi-num">01</div><h3>Sikkerhet</h3><p>All montering etter norske HMS-forskrifter. Sertifiserte stillasbyggere. Ingen snarveier.</p></div>
+      <div class="verdi"><div class="verdi-num">02</div><h3>Pålitelighet</h3><p>Vi leverer det vi lover, til avtalt tid. Stillaset er oppe når det skal — og nede når jobben er ferdig.</p></div>
+      <div class="verdi"><div class="verdi-num">03</div><h3>Lokalitet</h3><p>Vi er Bergensfolk. Vi kjenner Vestlandet, klimaet og de lokale forholdene.</p></div>
+      <div class="verdi"><div class="verdi-num">04</div><h3>Kvalitet</h3><p>Alle produkter gjennomgår strenge kontroller. Kun utstyr som møter de høyeste sikkerhetsstandardene.</p></div>
+      <div class="verdi"><div class="verdi-num">05</div><h3>Fleksibilitet</h3><p>Ingen to prosjekter er like. Vi tilpasser oss prosjektets behov, tidsplan og budsjett.</p></div>
+      <div class="verdi"><div class="verdi-num">06</div><h3>Relasjoner</h3><p>Vi bygger ikke bare stillas — vi bygger langsiktige relasjoner. Mange kunder har brukt oss i årevis.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PROSJEKTER ══════════════ -->
+<div id="page-prosjekter" class="page">
+  <section style="background:var(--white);border-bottom:1px solid var(--border);padding:5rem 3rem 3rem">
+    <p class="label" style="margin-bottom:1rem">Referanser</p>
+    <h2>Utvalgte prosjekter</h2>
+    <p class="body-lg" style="max-width:560px;margin-top:0.5rem">Et utvalg av prosjekter vi har gjennomført i Bergen og Vestland.</p>
+  </section>
+
+  <!-- Filter -->
+  <div style="padding:1.5rem 3rem;background:var(--white);border-bottom:1px solid var(--border);display:flex;gap:0.5rem;flex-wrap:wrap">
+    <button class="chat-opt active-filter" onclick="filterProj('alle',this)" style="border-color:var(--ink);color:var(--ink)">Alle</button>
+    <button class="chat-opt" onclick="filterProj('bolig',this)">Bolig</button>
+    <button class="chat-opt" onclick="filterProj('naring',this)">Næring</button>
+    <button class="chat-opt" onclick="filterProj('offentlig',this)">Offentlig</button>
+    <button class="chat-opt" onclick="filterProj('utleie',this)">Utleie</button>
+  </div>
+
+  <div style="padding:3rem;background:var(--bg)" id="proj-list">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--border)">
+
+      <div class="proj-card-full" data-cat="naring" style="background:var(--white)">
+        <div style="aspect-ratio:4/3;overflow:hidden;background:#ccc">
+          <img src="https://picsum.photos/seed/build10/800/600" alt="Marineholmen" style="width:100%;height:100%;object-fit:cover;filter:grayscale(10%);transition:transform .5s">
+        </div>
+        <div style="padding:1.5rem 2rem;border-top:1px solid var(--border)">
+          <p class="label" style="margin-bottom:0.5rem">Næring · Bergen · 2024</p>
+          <h3 style="font-size:20px;margin-bottom:0.5rem">Marineholmen Næringspark</h3>
+          <p class="body" style="font-size:13px">1 400 m² · 22 m høyde · 14 uker · Tung rammestillas</p>
+        </div>
+      </div>
+
+      <div class="proj-card-full" data-cat="bolig" style="background:var(--white)">
+        <div style="aspect-ratio:4/3;overflow:hidden;background:#ccc">
+          <img src="https://picsum.photos/seed/apart11/800/600" alt="Fantoftvegen" style="width:100%;height:100%;object-fit:cover;filter:grayscale(10%);transition:transform .5s">
+        </div>
+        <div style="padding:1.5rem 2rem;border-top:1px solid var(--border)">
+          <p class="label" style="margin-bottom:0.5rem">Bolig · Fana · 2024</p>
+          <h3 style="font-size:20px;margin-bottom:0.5rem">Boligblokk Fantoftvegen</h3>
+          <p class="body" style="font-size:13px">680 m² · 14 m høyde · 8 uker · Rammestillas</p>
+        </div>
+      </div>
+
+      <div class="proj-card-full" data-cat="naring" style="background:var(--white)">
+        <div style="aspect-ratio:4/3;overflow:hidden;background:#ccc">
+          <img src="https://picsum.photos/seed/indust12/800/600" alt="Laksevåg" style="width:100%;height:100%;object-fit:cover;filter:grayscale(10%)">
+        </div>
+        <div style="padding:1.5rem 2rem;border-top:1px solid var(--border)">
+          <p class="label" style="margin-bottom:0.5rem">Industri · Laksevåg · 2024</p>
+          <h3 style="font-size:20px;margin-bottom:0.5rem">Laksevåg industribygg</h3>
+          <p class="body" style="font-size:13px">1 100 m² · 18 m høyde · 10 uker · Tung stillas</p>
+        </div>
+      </div>
+
+      <div class="proj-card-full" data-cat="offentlig" style="background:var(--white)">
+        <div style="aspect-ratio:4/3;overflow:hidden;background:#ccc">
+          <img src="https://picsum.photos/seed/school13/800/600" alt="Ytrebygda skole" style="width:100%;height:100%;object-fit:cover;filter:grayscale(10%)">
+        </div>
+        <div style="padding:1.5rem 2rem;border-top:1px solid var(--border)">
+          <p class="label" style="margin-bottom:0.5rem">Offentlig · Ytrebygda · 2023</p>
+          <h3 style="font-size:20px;margin-bottom:0.5rem">Ytrebygda skole</h3>
+          <p class="body" style="font-size:13px">920 m² · 9 m høyde · 6 uker · Rammestillas</p>
+        </div>
+      </div>
+
+      <div class="proj-card-full" data-cat="naring" style="background:var(--white)">
+        <div style="aspect-ratio:4/3;overflow:hidden;background:#ccc">
+          <img src="https://picsum.photos/seed/harbour14/800/600" alt="Dokken" style="width:100%;height:100%;object-fit:cover;filter:grayscale(10%)">
+        </div>
+        <div style="padding:1.5rem 2rem;border-top:1px solid var(--border)">
+          <p class="label" style="margin-bottom:0.5rem">Havn · Bergen havn · 2022</p>
+          <h3 style="font-size:20px;margin-bottom:0.5rem">Havnelager Dokken</h3>
+          <p class="body" style="font-size:13px">2 200 m² · 28 m høyde · 16 uker · Tung stillas</p>
+        </div>
+      </div>
+
+      <div class="proj-card-full" data-cat="offentlig" style="background:var(--white)">
+        <div style="aspect-ratio:4/3;overflow:hidden;background:#ccc">
+          <img src="https://picsum.photos/seed/church15/800/600" alt="Fana kirke" style="width:100%;height:100%;object-fit:cover;filter:grayscale(10%)">
+        </div>
+        <div style="padding:1.5rem 2rem;border-top:1px solid var(--border)">
+          <p class="label" style="margin-bottom:0.5rem">Kulturbygg · Fana · 2023</p>
+          <h3 style="font-size:20px;margin-bottom:0.5rem">Fana kirke — restaurering</h3>
+          <p class="body" style="font-size:13px">310 m² · 24 m høyde · 12 uker · Tung stillas</p>
+        </div>
+      </div>
+
+      <div class="proj-card-full" data-cat="bolig" style="background:var(--white)">
+        <div style="aspect-ratio:4/3;overflow:hidden;background:#ccc">
+          <img src="https://picsum.photos/seed/house16/800/600" alt="Nesttun enebolig" style="width:100%;height:100%;object-fit:cover;filter:grayscale(10%)">
+        </div>
+        <div style="padding:1.5rem 2rem;border-top:1px solid var(--border)">
+          <p class="label" style="margin-bottom:0.5rem">Bolig · Nesttun · 2024</p>
+          <h3 style="font-size:20px;margin-bottom:0.5rem">Enebolig Nesttun</h3>
+          <p class="body" style="font-size:13px">240 m² · 8 m høyde · 3 uker · Rammestillas</p>
+        </div>
+      </div>
+
+      <div class="proj-card-full" data-cat="bolig" style="background:var(--white)">
+        <div style="aspect-ratio:4/3;overflow:hidden;background:#ccc">
+          <img src="https://picsum.photos/seed/row17/800/600" alt="Sandviken rekkehus" style="width:100%;height:100%;object-fit:cover;filter:grayscale(10%)">
+        </div>
+        <div style="padding:1.5rem 2rem;border-top:1px solid var(--border)">
+          <p class="label" style="margin-bottom:0.5rem">Bolig · Sandviken · 2023</p>
+          <h3 style="font-size:20px;margin-bottom:0.5rem">Rekkehus Sandviken — 6 enheter</h3>
+          <p class="body" style="font-size:13px">540 m² · 7 m høyde · 5 uker · Rammestillas</p>
+        </div>
+      </div>
+
+      <div class="proj-card-full" data-cat="utleie" style="background:var(--white)">
+        <div style="aspect-ratio:4/3;overflow:hidden;background:#ccc">
+          <img src="https://picsum.photos/seed/construct1/800/600" alt="Stillasutleie" style="width:100%;height:100%;object-fit:cover;filter:grayscale(10%)">
+        </div>
+        <div style="padding:1.5rem 2rem;border-top:1px solid var(--border)">
+          <p class="label" style="margin-bottom:0.5rem">Utleie · Bergen · 2023–2024</p>
+          <h3 style="font-size:20px;margin-bottom:0.5rem">Langtidsutleie — Vest Bygg AS</h3>
+          <p class="body" style="font-size:13px">400 m² rammer · 14 måneder · Rammestillas utleie</p>
+        </div>
+      </div>
+
     </div>
   </div>
 
   <div class="cta-band">
-    <div>
-      <h2>Klar for å starte?</h2>
-      <p>Få et uforpliktende prisestimat på under 2 minutter via vår tilbudsassistent.</p>
-    </div>
-    <div style="display:flex;gap:1rem;flex-shrink:0">
-      <button class="btn-primary" onclick="openChat()">Start tilbudschat →</button>
-      <button class="btn-outline" onclick="showPage('prosjekter')">Se prosjekter</button>
+    <div><h2>Har du et prosjekt?</h2><p class="body">Få et uforpliktende estimat på 2 minutter.</p></div>
+    <div class="cta-band-right">
+      <button class="btn" style="background:var(--white);color:var(--ink)" onclick="openChat()">Få tilbud <span class="arrow">→</span></button>
     </div>
   </div>
 </div>
 
-<!-- ===== OM OSS ===== -->
-<div id="page-om" class="page">
-  <div class="om-hero">
-    <div>
-      <div class="section-tag" style="color:rgba(245,194,0,0.7)">Om oss</div>
-      <h1 style="color:var(--white)">Bergensbasert.<br>Pålitelig.<br>Siden 2015.</h1>
-      <p class="lead" style="color:rgba(255,255,255,0.6);margin-top:1rem">Fasadestillas AS ble stiftet i januar 2015 med ett klart mål: å levere sikre, effektive og pålitelige stillasløsninger til bygg- og anleggsbransjen i Vestland.</p>
-    </div>
-    <div class="om-hero-right">
-      <div class="om-stat-row">
-        <div class="om-stat-box"><span class="num">2015</span><span class="lbl">Stiftet</span></div>
-        <div class="om-stat-box"><span class="num">14</span><span class="lbl">Ansatte</span></div>
-      </div>
-      <div class="om-stat-row">
-        <div class="om-stat-box"><span class="num">10 mill</span><span class="lbl">Driftsinntekter 2024</span></div>
-        <div class="om-stat-box"><span class="num">69%</span><span class="lbl">Soliditet</span></div>
-      </div>
-      <div class="om-stat-box" style="background:rgba(245,194,0,0.1);border-color:rgba(245,194,0,0.3)">
-        <span class="num" style="font-size:22px;color:var(--white)">"Alle våre produkter gjennomgår strenge kontroller og er det mest pålitelige og sikreste utstyret som finnes på markedet."</span>
-        <span class="lbl" style="margin-top:0.75rem">— Fasadestillas AS</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="om-story">
-    <div>
-      <div class="section-tag">Vår historie</div>
-      <h2>Fra oppstart til<br>Bergens foretrukne<br>stillaspartner</h2>
-      <p>Fasadestillas AS ble etablert i januar 2015 av Ahmed Riyad Al-Musharaf, med base på Titlestadvegen i Fana, Bergen. Selskapet ble raskt kjent for sin pålitelighet, lave terskelen for kommunikasjon med kunder og ikke minst evnen til å levere raskt — uansett prosjektets størrelse.</p>
-      <p>I løpet av de første årene bygget vi opp en solid kundebase blant lokale håndverkere, malermestere og entreprenører i Bergensregionen. Rykte om rask responstid og godt HMS-arbeid spredte seg, og selskapet vokste jevnt og trutt.</p>
-      <p>I dag er vi 14 ansatte og leverer stillasløsninger til hele Vestland — fra enkle eneboligprosjekter til store næringseiendomsprosjekter. Med driftsinntekter på over 10 millioner kroner i 2024 og meget god soliditet på 69 %, er selskapet i en sterk finansiell posisjon for videre vekst.</p>
-      <p>Selskapet er registrert i Foretaksregisteret med NACE-kode 77.320 — utleie og leasing av bygge- og anleggsmaskiner og -utstyr — og er MVA-registrert.</p>
-    </div>
-    <div class="om-img-grid">
-      <div class="om-img-ph tall">
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="8" width="40" height="32" rx="2"/><circle cx="16" cy="20" r="5"/><path d="M4 36 L16 26 L24 32 L32 22 L44 36"/></svg>
-        Lagerbilde — Fana
-      </div>
-      <div class="om-img-ph">
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="8" width="40" height="32" rx="2"/><circle cx="16" cy="20" r="5"/><path d="M4 36 L16 26 L24 32 L32 22 L44 36"/></svg>
-        Prosjektbilde
-      </div>
-      <div class="om-img-ph">
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="8" width="40" height="32" rx="2"/><circle cx="16" cy="20" r="5"/><path d="M4 36 L16 26 L24 32 L32 22 L44 36"/></svg>
-        Teamfoto
-      </div>
-    </div>
-  </div>
-
-  <div class="values-section">
-    <div class="section-tag">Verdier</div>
-    <h2>Det vi står for</h2>
-    <div class="values-grid">
-      <div class="value-card"><div class="value-num">01</div><h3>Sikkerhet først</h3><p>All montering utføres i henhold til norske HMS-forskrifter. Våre montører er sertifiserte med stillasbyggerkurs §17-4 og fallsikringskurs. Ingen snarveier — nogensinde.</p></div>
-      <div class="value-card"><div class="value-num">02</div><h3>Pålitelighet</h3><p>Vi leverer det vi lover, til avtalt tid. Kundene våre vet at når Fasadestillas AS er på jobben, er stillaset oppe når det skal være — og nede når jobben er ferdig.</p></div>
-      <div class="value-card"><div class="value-num">03</div><h3>Lokalt engasjement</h3><p>Vi er Bergensfolk. Vi kjenner Vestlandet, klimaet og de lokale forholdene. Det gjør oss til en bedre partner for lokale håndverkere og byggherrer.</p></div>
-      <div class="value-card"><div class="value-num">04</div><h3>Kvalitetsutstyr</h3><p>Alle produkter gjennomgår strenge kontroller. Vi bruker kun utstyr som møter de høyeste sikkerhetsstandardene — for montørens og arbeidsgivers trygghet.</p></div>
-      <div class="value-card"><div class="value-num">05</div><h3>Fleksibilitet</h3><p>Ingen to prosjekter er like. Vi tilpasser oss prosjektets behov, tidsplan og budsjett — enten det er en enebolig i Fana eller et stort næringsbygg i Bergen sentrum.</p></div>
-      <div class="value-card"><div class="value-num">06</div><h3>Langsiktige relasjoner</h3><p>Vi bygger ikke bare stillas — vi bygger relasjoner. Mange av våre kunder har brukt oss i mange år, og det er vi stolte av.</p></div>
-    </div>
-  </div>
-
-  <div class="team-section">
-    <div class="section-tag">Lederteamet</div>
-    <h2>Menneskene bak Fasadestillas</h2>
-    <div class="team-grid">
-      <div class="team-card">
-        <div class="team-avatar"><div class="team-avatar-inner">AR</div></div>
-        <div class="team-info">
-          <h4>Ahmed Riyad Al-Musharaf</h4>
-          <div class="role">Daglig leder og styreleder</div>
-          <p>Grunnlegger av Fasadestillas AS. Har bygget selskapet fra bunnen siden 2015 og ledet det til å bli en av de fremste stillasaktørene i Vestland.</p>
-        </div>
-      </div>
-      <div class="team-card">
-        <div class="team-avatar"><div class="team-avatar-inner">RM</div></div>
-        <div class="team-info">
-          <h4>Rune Morstøl</h4>
-          <div class="role">Styremedlem</div>
-          <p>Erfaren aktør innen bygg og anlegg. Representerer Fanafjellet Holding AS i styret og bidrar med strategisk kompetanse og nettverk i Bergensregionen.</p>
-        </div>
-      </div>
-      <div class="team-card">
-        <div class="team-avatar"><div class="team-avatar-inner">14</div></div>
-        <div class="team-info">
-          <h4>Driftsorganisasjonen</h4>
-          <div class="role">14 sertifiserte fagarbeidere</div>
-          <p>Ryggraden i Fasadestillas AS. Alle montører er sertifiserte med kurs etter §17-4 og fallsikring, og jobber etter strenge HMS-rutiner på hvert eneste oppdrag.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="certs-section">
-    <div class="section-tag" style="color:rgba(245,194,0,0.7)">Sertifiseringer og fakta</div>
-    <h2 style="color:var(--white)">Trygg å bruke</h2>
-    <div class="certs-grid">
-      <div class="cert-item">
-        <svg viewBox="0 0 32 32" fill="none" stroke-width="1.5" stroke-linecap="round"><circle cx="16" cy="16" r="12"/><polyline points="11,16 15,20 21,13"/></svg>
-        <h4>Org.nr. 914 923 034</h4>
-        <p>Registrert i Foretaksregisteret siden 5. februar 2015</p>
-      </div>
-      <div class="cert-item">
-        <svg viewBox="0 0 32 32" fill="none" stroke-width="1.5" stroke-linecap="round"><rect x="6" y="4" width="20" height="24" rx="2"/><line x1="11" y1="11" x2="21" y2="11"/><line x1="11" y1="16" x2="21" y2="16"/><line x1="11" y1="21" x2="17" y2="21"/></svg>
-        <h4>MVA-registrert</h4>
-        <p>Fullregistrert i Merverdiavgiftsregisteret</p>
-      </div>
-      <div class="cert-item">
-        <svg viewBox="0 0 32 32" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M16 4 L28 9 V18 C28 24 22 28 16 30 C10 28 4 24 4 18 V9 Z"/><polyline points="11,16 15,20 21,13"/></svg>
-        <h4>Sertifiserte montører</h4>
-        <p>Stillasbyggerkurs §17-4 og fallsikringskurs på alle fagarbeidere</p>
-      </div>
-      <div class="cert-item">
-        <svg viewBox="0 0 32 32" fill="none" stroke-width="1.5" stroke-linecap="round"><rect x="4" y="8" width="24" height="18" rx="2"/><path d="M22 8 V6 C22 4.9 21.1 4 20 4 H12 C10.9 4 10 4.9 10 6 V8"/><line x1="16" y1="14" x2="16" y2="20"/><line x1="13" y1="17" x2="19" y2="17"/></svg>
-        <h4>Forsikret virksomhet</h4>
-        <p>Fullstendig ansvarsforsikring for alle oppdrag</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== PROSJEKTER ===== -->
-<div id="page-prosjekter" class="page">
-  <div class="proj-hero">
-    <div class="section-tag" style="color:rgba(245,194,0,0.7)">Referanser</div>
-    <h1 style="color:var(--white)">Utvalgte<br>prosjekter</h1>
-    <p class="lead" style="color:rgba(255,255,255,0.6);margin-top:1rem">Et utvalg av prosjekter vi har gjennomført for kunder i Bergen og Vestland. Fra enkle boligprosjekter til større nærings- og industrioppdrag.</p>
-  </div>
-
-  <div class="proj-filters">
-    <button class="filter-btn active" onclick="filterProj('alle',this)">Alle prosjekter</button>
-    <button class="filter-btn" onclick="filterProj('bolig',this)">Bolig</button>
-    <button class="filter-btn" onclick="filterProj('naring',this)">Næring og industri</button>
-    <button class="filter-btn" onclick="filterProj('offentlig',this)">Offentlig</button>
-    <button class="filter-btn" onclick="filterProj('utleie',this)">Utleie</button>
-  </div>
-
-  <!-- FEATURED PROJECT -->
-  <div class="proj-featured" style="padding:3rem 4rem 0">
-    <div class="proj-featured-inner">
-      <div class="pfeat-img">
-        <div class="pfeat-img-badge">Utvalgt prosjekt</div>
-        <svg viewBox="0 0 80 80" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"><rect x="10" y="10" width="60" height="60"/><line x1="10" y1="30" x2="70" y2="30"/><line x1="10" y1="50" x2="70" y2="50"/><line x1="30" y1="10" x2="30" y2="70"/><line x1="50" y1="10" x2="50" y2="70"/></svg>
-      </div>
-      <div class="pfeat-content">
-        <div class="section-tag">Næring · 2024</div>
-        <h2>Marineholmen Næringspark — Bergen</h2>
-        <p>Fasadestillas AS fikk i oppdrag å rigge komplett fasadestillas for rehabilitering av to kontorbygg i Marineholmen næringspark. Prosjektet krevde planlegging rundt pågående virksomhet i byggene, og vi leverte en løsning som minimerte forstyrrelsene for leietakerne.</p>
-        <p>Oppdraget inkluderte montering, rigg av sikkerhetsnett og periodisk HMS-inspeksjon gjennom hele prosjektperioden på 14 uker.</p>
-        <div class="pfeat-stats">
-          <div class="pfeat-stat"><div class="n">1 400 m²</div><div class="l">Stillasareal</div></div>
-          <div class="pfeat-stat"><div class="n">14 uker</div><div class="l">Prosjektperiode</div></div>
-          <div class="pfeat-stat"><div class="n">22 m</div><div class="l">Maks høyde</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="proj-grid-section">
-    <div class="proj-grid" id="proj-grid">
-
-      <div class="proj-card" data-cat="bolig">
-        <div class="proj-card-img-ph" data-label="Bolig"><svg viewBox="0 0 48 48" fill="none" stroke="var(--gray)" stroke-width="1.5"><path d="M10 40 V20 L24 8 L38 20 V40"/><rect x="18" y="28" width="12" height="12"/><line x1="6" y1="40" x2="42" y2="40"/></svg></div>
-        <div class="proj-card-body">
-          <h3>Boligblokk Fantoftvegen</h3>
-          <div class="proj-card-meta"><span class="proj-tag">Fana · 2024</span><span class="proj-tag">Fasaderehabilitering</span></div>
-          <p>Full fasadestillas for maling og etterisolering av 4-etasjes boligblokk. Koordinert med sameiets tidsplan.</p>
-          <div class="proj-specs">
-            <div class="spec"><span class="sk">Areal</span><span class="sv">680 m²</span></div>
-            <div class="spec"><span class="sk">Varighet</span><span class="sv">8 uker</span></div>
-            <div class="spec"><span class="sk">Høyde</span><span class="sv">14 m</span></div>
-            <div class="spec"><span class="sk">Type</span><span class="sv">Rammestillas</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card" data-cat="offentlig">
-        <div class="proj-card-img-ph" data-label="Offentlig"><svg viewBox="0 0 48 48" fill="none" stroke="var(--gray)" stroke-width="1.5"><rect x="8" y="14" width="32" height="26"/><line x1="8" y1="24" x2="40" y2="24"/><line x1="8" y1="34" x2="40" y2="34"/><line x1="20" y1="14" x2="20" y2="40"/><polyline points="8,14 24,6 40,14"/></svg></div>
-        <div class="proj-card-body">
-          <h3>Ytrebygda skole</h3>
-          <div class="proj-card-meta"><span class="proj-tag">Ytrebygda · 2023</span><span class="proj-tag">Skoleanlegg</span></div>
-          <p>Stillas for utskifting av vinduer og fasadeplater på kommunalt skoleanlegg. Gjennomført utenfor skoletid.</p>
-          <div class="proj-specs">
-            <div class="spec"><span class="sk">Areal</span><span class="sv">920 m²</span></div>
-            <div class="spec"><span class="sk">Varighet</span><span class="sv">6 uker</span></div>
-            <div class="spec"><span class="sk">Høyde</span><span class="sv">9 m</span></div>
-            <div class="spec"><span class="sk">Type</span><span class="sv">Rammestillas</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card" data-cat="naring">
-        <div class="proj-card-img-ph" data-label="Næring"><svg viewBox="0 0 48 48" fill="none" stroke="var(--gray)" stroke-width="1.5"><rect x="6" y="8" width="36" height="32"/><line x1="6" y1="20" x2="42" y2="20"/><line x1="6" y1="32" x2="42" y2="32"/><rect x="16" y="8" width="12" height="12"/></svg></div>
-        <div class="proj-card-body">
-          <h3>Laksevåg industribygg</h3>
-          <div class="proj-card-meta"><span class="proj-tag">Laksevåg · 2024</span><span class="proj-tag">Industri</span></div>
-          <p>Tungt fasadestillas for fasaderenovering av eldre industribygg i Laksevåg, inkl. takarbeider.</p>
-          <div class="proj-specs">
-            <div class="spec"><span class="sk">Areal</span><span class="sv">1 100 m²</span></div>
-            <div class="spec"><span class="sk">Varighet</span><span class="sv">10 uker</span></div>
-            <div class="spec"><span class="sk">Høyde</span><span class="sv">18 m</span></div>
-            <div class="spec"><span class="sk">Type</span><span class="sv">Tung stillas</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card" data-cat="bolig">
-        <div class="proj-card-img-ph" data-label="Bolig"><svg viewBox="0 0 48 48" fill="none" stroke="var(--gray)" stroke-width="1.5"><path d="M10 40 V20 L24 8 L38 20 V40"/><rect x="18" y="28" width="12" height="12"/><line x1="6" y1="40" x2="42" y2="40"/></svg></div>
-        <div class="proj-card-body">
-          <h3>Enebolig Nesttun</h3>
-          <div class="proj-card-meta"><span class="proj-tag">Nesttun · 2024</span><span class="proj-tag">Privat bolig</span></div>
-          <p>Fasadestillas og takstillas for komplett maling og taktekking av enebolig. Rask montering på 2 dager.</p>
-          <div class="proj-specs">
-            <div class="spec"><span class="sk">Areal</span><span class="sv">240 m²</span></div>
-            <div class="spec"><span class="sk">Varighet</span><span class="sv">3 uker</span></div>
-            <div class="spec"><span class="sk">Høyde</span><span class="sv">8 m</span></div>
-            <div class="spec"><span class="sk">Type</span><span class="sv">Rammestillas</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card" data-cat="offentlig">
-        <div class="proj-card-img-ph" data-label="Offentlig"><svg viewBox="0 0 48 48" fill="none" stroke="var(--gray)" stroke-width="1.5"><rect x="6" y="12" width="36" height="28"/><rect x="16" y="12" width="8" height="28"/><polyline points="6,12 24,4 42,12"/><line x1="6" y1="24" x2="42" y2="24"/></svg></div>
-        <div class="proj-card-body">
-          <h3>Fana kirke — restaurering</h3>
-          <div class="proj-card-meta"><span class="proj-tag">Fana · 2023</span><span class="proj-tag">Kulturbygg</span></div>
-          <p>Stillas for restaurering av kirketårn og yttervegger på historisk bygg. Spesialtilpasset for å beskytte fasaden.</p>
-          <div class="proj-specs">
-            <div class="spec"><span class="sk">Areal</span><span class="sv">310 m²</span></div>
-            <div class="spec"><span class="sk">Varighet</span><span class="sv">12 uker</span></div>
-            <div class="spec"><span class="sk">Høyde</span><span class="sv">24 m</span></div>
-            <div class="spec"><span class="sk">Type</span><span class="sv">Tung stillas</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card" data-cat="utleie">
-        <div class="proj-card-img-ph" data-label="Utleie"><svg viewBox="0 0 48 48" fill="none" stroke="var(--gray)" stroke-width="1.5"><rect x="10" y="6" width="28" height="36"/><line x1="10" y1="18" x2="38" y2="18"/><line x1="10" y1="30" x2="38" y2="30"/><line x1="22" y1="6" x2="22" y2="42"/></svg></div>
-        <div class="proj-card-body">
-          <h3>Stillasutleie — Vest Bygg AS</h3>
-          <div class="proj-card-meta"><span class="proj-tag">Bergen · 2023–2024</span><span class="proj-tag">Langtidsutleie</span></div>
-          <p>Løpende utleie av rammestillas og tilbehør til lokal malermester over en periode på 14 måneder.</p>
-          <div class="proj-specs">
-            <div class="spec"><span class="sk">Utstyr</span><span class="sv">400 m² rammer</span></div>
-            <div class="spec"><span class="sk">Periode</span><span class="sv">14 måneder</span></div>
-            <div class="spec"><span class="sk">Type</span><span class="sv">Utleie</span></div>
-            <div class="spec"><span class="sk">Kunde</span><span class="sv">Håndverker</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card" data-cat="naring">
-        <div class="proj-card-img-ph" data-label="Næring"><svg viewBox="0 0 48 48" fill="none" stroke="var(--gray)" stroke-width="1.5"><rect x="6" y="8" width="36" height="32"/><line x1="6" y1="20" x2="42" y2="20"/><line x1="6" y1="32" x2="42" y2="32"/><line x1="18" y1="8" x2="18" y2="40"/></svg></div>
-        <div class="proj-card-body">
-          <h3>Kjøpesenter Åsane — utvendig</h3>
-          <div class="proj-card-meta"><span class="proj-tag">Åsane · 2022</span><span class="proj-tag">Handel</span></div>
-          <p>Fasadestillas for utskifting av kledning og montering av ny fasadebelysning på kjøpesenteret i Åsane.</p>
-          <div class="proj-specs">
-            <div class="spec"><span class="sk">Areal</span><span class="sv">1 800 m²</span></div>
-            <div class="spec"><span class="sk">Varighet</span><span class="sv">9 uker</span></div>
-            <div class="spec"><span class="sk">Høyde</span><span class="sv">12 m</span></div>
-            <div class="spec"><span class="sk">Type</span><span class="sv">Rammestillas</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card" data-cat="bolig">
-        <div class="proj-card-img-ph" data-label="Bolig"><svg viewBox="0 0 48 48" fill="none" stroke="var(--gray)" stroke-width="1.5"><rect x="8" y="16" width="32" height="24"/><rect x="8" y="8" width="32" height="8"/><rect x="16" y="28" width="8" height="12"/><line x1="4" y1="40" x2="44" y2="40"/></svg></div>
-        <div class="proj-card-body">
-          <h3>Rekkehus Sandviken — 6 enheter</h3>
-          <div class="proj-card-meta"><span class="proj-tag">Sandviken · 2023</span><span class="proj-tag">Boligprosjekt</span></div>
-          <p>Stillas for maling av 6 rekkehusenheter koordinert som ett prosjekt. Effektiv logistikk reduserte total prosjekttid.</p>
-          <div class="proj-specs">
-            <div class="spec"><span class="sk">Areal</span><span class="sv">540 m²</span></div>
-            <div class="spec"><span class="sk">Varighet</span><span class="sv">5 uker</span></div>
-            <div class="spec"><span class="sk">Høyde</span><span class="sv">7 m</span></div>
-            <div class="spec"><span class="sk">Type</span><span class="sv">Rammestillas</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card" data-cat="naring">
-        <div class="proj-card-img-ph" data-label="Næring"><svg viewBox="0 0 48 48" fill="none" stroke="var(--gray)" stroke-width="1.5"><rect x="6" y="10" width="36" height="30"/><line x1="6" y1="22" x2="42" y2="22"/><line x1="24" y1="10" x2="24" y2="40"/><polyline points="6,10 24,4 42,10"/></svg></div>
-        <div class="proj-card-body">
-          <h3>Havnelager Dokken — Bergen havn</h3>
-          <div class="proj-card-meta"><span class="proj-tag">Bergen havn · 2022</span><span class="proj-tag">Havneanlegg</span></div>
-          <p>Krevende prosjekt med stillas over sjøen. Tung konstruksjon forankret mot kai for rehabilitering av historisk havnelager.</p>
-          <div class="proj-specs">
-            <div class="spec"><span class="sk">Areal</span><span class="sv">2 200 m²</span></div>
-            <div class="spec"><span class="sk">Varighet</span><span class="sv">16 uker</span></div>
-            <div class="spec"><span class="sk">Høyde</span><span class="sv">28 m</span></div>
-            <div class="spec"><span class="sk">Type</span><span class="sv">Tung stillas</span></div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div style="padding:0 4rem 5rem;text-align:center">
-    <button class="btn-primary" onclick="openChat()">Be om tilbud på ditt prosjekt →</button>
-  </div>
-</div>
-
-<!-- ===== KONTAKT ===== -->
+<!-- ══════════════ KONTAKT ══════════════ -->
 <div id="page-kontakt" class="page">
-  <div style="background:var(--black);padding:5rem 4rem">
-    <div class="section-tag" style="color:rgba(245,194,0,0.7)">Kontakt oss</div>
-    <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(48px,5vw,70px);color:var(--white);text-transform:uppercase;line-height:0.95;margin-bottom:1rem">Kom i gang</h1>
-    <p class="lead" style="color:rgba(255,255,255,0.6)">Vi svarer raskt. Ring oss for akutte behov, eller bruk tilbudschatten for et uforpliktende estimat.</p>
+  <div class="kontakt-hero">
+    <p class="label" style="margin-bottom:1rem">Kontakt</p>
+    <h2>La oss snakke<br>om ditt prosjekt</h2>
+    <p class="body-lg" style="max-width:560px;margin-top:0.5rem">Vi svarer raskt — ring oss for akutte behov, eller bruk skjemaet under. Ønsker du et raskt prisestimat? Bruk tilbudschatten vår.</p>
   </div>
-  <div class="contact-section" style="background:var(--white)">
-    <div class="contact-inner">
-      <div class="contact-info">
-        <div style="margin-bottom:2rem">
-          <div class="section-tag">Kontaktinfo</div>
-          <h2>Ta kontakt</h2>
-        </div>
-        <div class="ci-item">
-          <div class="ci-icon"><svg viewBox="0 0 18 18" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round"><path d="M2 3h3l1.5 3.5-2 1.5c1 2 3 4 5 5l1.5-2L14 13v3C7 17 0 10 2 3z"/></svg></div>
-          <div class="ci-text"><strong>908 30 514 / 971 21 218</strong><span>Man–fre 07:00–16:00</span></div>
-        </div>
-        <div class="ci-item">
-          <div class="ci-icon"><svg viewBox="0 0 18 18" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round"><rect x="1" y="4" width="16" height="11" rx="1"/><path d="M1 5l8 6 8-6"/></svg></div>
-          <div class="ci-text"><strong>post@fstillas.no</strong><span>Svar innen én virkedag</span></div>
-        </div>
-        <div class="ci-item">
-          <div class="ci-icon"><svg viewBox="0 0 18 18" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round"><path d="M9 1C6.2 1 4 3.2 4 6c0 4 5 11 5 11s5-7 5-11c0-2.8-2.2-5-5-5z"/><circle cx="9" cy="6" r="1.5"/></svg></div>
-          <div class="ci-text"><strong>Titlestadvegen 213, 5243 Fana</strong><span>Bergen, Vestland</span></div>
-        </div>
-        <div class="ci-item">
-          <div class="ci-icon"><svg viewBox="0 0 18 18" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><polyline points="9,5 9,9 12,11"/></svg></div>
-          <div class="ci-text"><strong>Åpningstider</strong><span>Mandag–fredag 07:00–16:00</span></div>
-        </div>
-        <div style="margin-top:2rem;padding:1.5rem;background:var(--light);border-left:4px solid var(--yellow)">
-          <p style="font-size:14px;color:var(--gray);line-height:1.7">Ønsker du et raskt prisestimat? Bruk vår <strong style="color:var(--black);cursor:pointer" onclick="openChat()">tilbudschat</strong> — stiller deg noen enkle spørsmål og gir deg et uforpliktende estimat på direkten.</p>
-        </div>
+  <div class="kontakt-body">
+    <div>
+      <p class="label" style="margin-bottom:2rem">Kontaktinformasjon</p>
+      <div class="contact-items">
+        <div class="ci"><span class="ci-label">Telefon</span><span class="ci-value">908 30 514 / 971 21 218</span><span class="body" style="font-size:13px;margin-top:2px">Man–fre 07:00–16:00</span></div>
+        <div class="ci"><span class="ci-label">E-post</span><span class="ci-value">post@fstillas.no</span><span class="body" style="font-size:13px;margin-top:2px">Svar innen én virkedag</span></div>
+        <div class="ci"><span class="ci-label">Adresse</span><span class="ci-value">Titlestadvegen 213, 5243 Fana</span><span class="body" style="font-size:13px;margin-top:2px">Bergen, Vestland</span></div>
+        <div class="ci"><span class="ci-label">Åpningstider</span><span class="ci-value">Mandag–fredag 07:00–16:00</span></div>
       </div>
-      <div>
-        <div style="margin-bottom:2rem">
-          <div class="section-tag">Kontaktskjema</div>
-          <h2>Send oss en melding</h2>
-        </div>
-        <div class="contact-form">
-          <div class="form-row">
-            <input type="text" placeholder="Navn">
-            <input type="text" placeholder="Telefon">
-          </div>
-          <input type="email" placeholder="E-postadresse">
-          <select style="background:var(--white);border:1px solid var(--border);color:var(--black);padding:12px 16px;font-family:'Barlow',sans-serif;font-size:14px;width:100%;outline:none">
-            <option value="">Velg type prosjekt</option>
-            <option>Fasadestillas — bolig</option>
-            <option>Fasadestillas — næring</option>
-            <option>Tårnstillas / rullestillas</option>
-            <option>Utleie av materiell</option>
-            <option>Annet</option>
-          </select>
-          <textarea placeholder="Beskriv prosjektet ditt — adresse, estimert størrelse og ønsket tidsperiode"></textarea>
-          <button class="btn-primary">Send melding →</button>
-        </div>
+      <div style="margin-top:3rem;padding:1.75rem;background:var(--bg);border:1px solid var(--border)">
+        <p class="label" style="margin-bottom:0.75rem">Vil du ha et raskt estimat?</p>
+        <p class="body" style="font-size:14px;margin-bottom:1.25rem">Tilbudschatten vår stiller deg noen enkle spørsmål og gir deg et uforpliktende prisestimat på direkten.</p>
+        <button class="btn btn-dark" onclick="openChat()">Start tilbudschat <span class="arrow">→</span></button>
       </div>
+    </div>
+    <div>
+      <p class="label" style="margin-bottom:2rem">Send en melding</p>
+      <div class="form-row" style="margin-bottom:1.25rem">
+        <div class="form-field" style="margin-bottom:0"><label>Navn</label><input type="text" placeholder="Ditt navn"></div>
+        <div class="form-field" style="margin-bottom:0"><label>Telefon</label><input type="text" placeholder="+47 000 00 000"></div>
+      </div>
+      <div class="form-field"><label>E-postadresse</label><input type="email" placeholder="din@epost.no"></div>
+      <div class="form-field">
+        <label>Type prosjekt</label>
+        <select><option value="">Velg…</option><option>Fasadestillas — bolig</option><option>Fasadestillas — næring</option><option>Tårnstillas / rullestillas</option><option>Utleie av materiell</option><option>Annet</option></select>
+      </div>
+      <div class="form-field"><label>Beskrivelse</label><textarea placeholder="Adresse, estimert størrelse og ønsket tidsperiode…"></textarea></div>
+      <button class="btn btn-dark">Send melding <span class="arrow">→</span></button>
     </div>
   </div>
 </div>
 
+<!-- FOOTER -->
 <footer>
   <div class="footer-left">
-    <span class="footer-logo">Fasadestillas AS</span>
-    <span class="footer-copy">© 2025 · Org.nr. 914 923 034 · Titlestadvegen 213, 5243 Fana</span>
+    <span class="footer-brand">Fasadestillas AS</span>
+    <span class="footer-copy">© 2025 · Org.nr. 914 923 034 · Fana, Bergen</span>
   </div>
   <div class="footer-links">
     <a onclick="showPage('om')">Om oss</a>
@@ -762,241 +732,100 @@ footer{background:var(--black);padding:2rem 2.5rem;display:flex;align-items:cent
   </div>
 </footer>
 
-<!-- ===== AI TILBUD CHAT ===== -->
-<div class="chat-overlay" id="chatOverlay" onclick="handleOverlayClick(event)">
-  <div class="chat-box" id="chatBox">
-    <div class="chat-header">
-      <div class="chat-header-left">
-        <div class="chat-bot-icon">
-          <svg viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round"><rect x="4" y="6" width="12" height="10" rx="2"/><line x1="7" y1="3" x2="7" y2="6"/><line x1="13" y1="3" x2="13" y2="6"/><circle cx="7.5" cy="11" r="1"/><circle cx="12.5" cy="11" r="1"/></svg>
-        </div>
-        <div>
-          <div class="chat-title">Tilbudsassistent</div>
-          <div class="chat-subtitle">Fasadestillas AS</div>
-        </div>
+<!-- CHAT TRIGGER -->
+<button class="chat-trigger" onclick="openChat()" title="Få tilbud">
+  <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.75" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</button>
+
+<!-- CHAT OVERLAY -->
+<div class="chat-overlay" id="chatOverlay" onclick="if(event.target===this)closeChat()">
+  <div class="chat-window">
+    <div class="chat-head">
+      <div class="chat-head-info">
+        <span class="chat-head-title">Tilbudsassistent</span>
+        <span class="chat-head-sub">Fasadestillas AS · Svar på sekunder</span>
       </div>
-      <button class="chat-close" onclick="closeChat()">×</button>
+      <button class="chat-x" onclick="closeChat()">×</button>
     </div>
-    <div class="chat-messages" id="chatMessages"></div>
-    <div class="chat-options" id="chatOptions"></div>
-    <div class="chat-input-area">
-      <input class="chat-input" id="chatInput" placeholder="Skriv her..." onkeydown="if(event.key==='Enter')sendUserMsg()">
-      <button class="chat-send" onclick="sendUserMsg()">
-        <svg viewBox="0 0 18 18" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><line x1="16" y1="2" x2="7" y2="11"/><polygon points="16,2 10,16 7,11 2,8"/></svg>
+    <div class="chat-msgs" id="chatMsgs"></div>
+    <div class="chat-opts" id="chatOpts"></div>
+    <div class="chat-input-row">
+      <input class="chat-inp" id="chatInp" placeholder="Skriv her…" onkeydown="if(event.key==='Enter')sendMsg()">
+      <button class="chat-send" onclick="sendMsg()">
+        <svg viewBox="0 0 18 18" fill="none" stroke-width="2" stroke-linecap="round"><line x1="16" y1="2" x2="7" y2="11"/><polygon points="16,2 10,16 7,11 2,8" fill="white" stroke="none"/></svg>
       </button>
     </div>
   </div>
 </div>
 
 <script>
-// ===== PAGE NAVIGATION =====
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-' + id).classList.add('active');
-  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-  const el = document.getElementById('nav-' + id);
-  if (el) el.classList.add('active');
-  window.scrollTo(0, 0);
+// NAV
+function toggleMenu(){const h=document.getElementById('hamburger'),m=document.getElementById('mobileMenu');h.classList.toggle('open');m.classList.toggle('open');document.body.style.overflow=m.classList.contains('open')?'hidden':''}
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const el=document.getElementById('nav-'+id);if(el)el.classList.add('active');
+  window.scrollTo(0,0);
+  const m=document.getElementById('mobileMenu');if(m.classList.contains('open'))toggleMenu();
 }
 
-// ===== PROJECT FILTER =====
-function filterProj(cat, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.proj-card').forEach(c => {
-    c.style.display = (cat === 'alle' || c.dataset.cat === cat) ? 'block' : 'none';
+// FILTER
+function filterProj(cat,btn){
+  document.querySelectorAll('.active-filter').forEach(b=>{b.classList.remove('active-filter');b.style.borderColor='';b.style.color=''});
+  btn.classList.add('active-filter');btn.style.borderColor='var(--ink)';btn.style.color='var(--ink)';
+  document.querySelectorAll('.proj-card-full').forEach(c=>{
+    c.parentElement.style.display=(cat==='alle'||c.dataset.cat===cat)?'block':'none';
   });
 }
 
-// ===== CHAT =====
-function openChat() {
-  document.getElementById('chatOverlay').classList.add('open');
-  if (chatState.step === 0) startChat();
-}
-function closeChat() {
-  document.getElementById('chatOverlay').classList.remove('open');
-}
-function handleOverlayClick(e) {
-  if (e.target === document.getElementById('chatOverlay')) closeChat();
-}
-
-const chatState = { step: 0, data: {} };
-
-const flow = [
-  {
-    bot: "Hei! 👋 Jeg er Fasadestillas sin tilbudsassistent. Jeg stiller deg noen raske spørsmål, så kan vi gi deg et uforpliktende prisestimat. La oss starte!\n\nHva slags prosjekt gjelder det?",
-    options: ["Fasadestillas — enebolig", "Fasadestillas — boligblokk/sameie", "Nærings- eller industribygg", "Offentlig bygg", "Bare utleie av materiell"]
-  },
-  {
-    bot: "Bra! Hva slags arbeid skal utføres på stillaset?",
-    options: ["Maling / overflatebehandling", "Fasaderehabilitering / ny kledning", "Takarbeid", "Vindus- eller balkongarbeid", "Annet / vet ikke ennå"]
-  },
-  {
-    bot: "Omtrent hvor høy er bygningen? (Antall etasjer eller meter)",
-    options: ["1 etasje (opp til 4 m)", "2 etasjer (4–8 m)", "3–4 etasjer (8–14 m)", "5+ etasjer / over 14 m"]
-  },
-  {
-    bot: "Og omtrent hvor mange løpemeter fasade / omkrets skal stillas dekke?",
-    options: ["Under 20 lm (liten enebolig)", "20–50 lm (større enebolig / liten blokk)", "50–100 lm (blokk / næring)", "Over 100 lm (stort bygg)"]
-  },
-  {
-    bot: "Hvor lenge trenger du stillaset å stå?",
-    options: ["1–2 uker", "2–4 uker", "1–3 måneder", "Over 3 måneder"]
-  },
-  {
-    bot: "Ønsker du at vi monterer og demonterer stillaset, eller kun leie av materiell?",
-    options: ["Full service (montering + leie + demontering)", "Bare utleie av materiell"]
-  },
-  {
-    bot: "Sist: Hvor er prosjektet?",
-    options: ["Bergen / Fana", "Askøy / Fjell / Øygarden", "Os / Bjørnafjorden", "Annet sted i Vestland"]
-  }
+// CHAT
+const CS={step:0,data:{}};
+const flow=[
+  {b:"Hei! 👋 Jeg hjelper deg med et uforpliktende prisestimat. La oss starte!\n\nHva slags prosjekt er det?",o:["Enebolig / rekkehus","Boligblokk / sameie","Nærings- eller industribygg","Offentlig bygg / skole / kirke","Kun utleie av materiell"]},
+  {b:"Hva skal gjøres?",o:["Maling / overflatebehandling","Fasaderehabilitering / ny kledning","Takarbeid","Vindus- / balkongarbeid","Annet"]},
+  {b:"Hvor høy er bygningen?",o:["1 etasje (< 4 m)","2 etasjer (4–8 m)","3–4 etasjer (8–14 m)","5+ etasjer (> 14 m)"]},
+  {b:"Omtrent hvor mange løpemeter fasade?",o:["< 20 lm","20–50 lm","50–100 lm","> 100 lm"]},
+  {b:"Hvor lenge trenger du stillaset?",o:["1–2 uker","2–4 uker","1–3 måneder","Over 3 måneder"]},
+  {b:"Full service eller bare utleie?",o:["Full service (montering + leie + demontering)","Bare utleie av materiell"]},
+  {b:"Sist: Hvor er prosjektet?",o:["Bergen / Fana","Askøy / Fjell / Øygarden","Os / Bjørnafjorden","Annet i Vestland"]}
 ];
-
-function startChat() {
-  chatState.step = 0;
-  chatState.data = {};
-  document.getElementById('chatMessages').innerHTML = '';
-  document.getElementById('chatOptions').innerHTML = '';
-  botMsg(flow[0].bot);
-  showOptions(flow[0].options);
+function openChat(){document.getElementById('chatOverlay').classList.add('open');if(CS.step===0)startChat()}
+function closeChat(){document.getElementById('chatOverlay').classList.remove('open')}
+function startChat(){CS.step=0;CS.data={};document.getElementById('chatMsgs').innerHTML='';document.getElementById('chatOpts').innerHTML='';botMsg(flow[0].b);showOpts(flow[0].o)}
+function now(){const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')}
+function botMsg(txt){
+  const m=document.getElementById('chatMsgs');
+  const t=document.createElement('div');t.className='cmsg bot';t.innerHTML='<div class="cmsg-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>';m.appendChild(t);m.scrollTop=m.scrollHeight;
+  setTimeout(()=>{t.remove();const d=document.createElement('div');d.className='cmsg bot';d.innerHTML=`<div class="cmsg-bubble">${txt.replace(/\n/g,'<br>')}</div><div class="cmsg-time">${now()}</div>`;m.appendChild(d);m.scrollTop=m.scrollHeight},600+Math.random()*300);
 }
-
-function botMsg(text) {
-  const msgs = document.getElementById('chatMessages');
-  const typing = document.createElement('div');
-  typing.className = 'msg bot';
-  typing.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
-  msgs.appendChild(typing);
-  msgs.scrollTop = msgs.scrollHeight;
-  setTimeout(() => {
-    typing.remove();
-    const div = document.createElement('div');
-    div.className = 'msg bot';
-    const now = new Date();
-    const t = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
-    div.innerHTML = `<div class="msg-bubble">${text.replace(/\n/g,'<br>')}</div><div class="msg-time">${t}</div>`;
-    msgs.appendChild(div);
-    msgs.scrollTop = msgs.scrollHeight;
-  }, 700 + Math.random() * 400);
-}
-
-function userMsg(text) {
-  const msgs = document.getElementById('chatMessages');
-  const div = document.createElement('div');
-  div.className = 'msg user';
-  const now = new Date();
-  const t = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
-  div.innerHTML = `<div class="msg-bubble">${text}</div><div class="msg-time">${t}</div>`;
-  msgs.appendChild(div);
-  msgs.scrollTop = msgs.scrollHeight;
-}
-
-function showOptions(opts) {
-  const optDiv = document.getElementById('chatOptions');
-  optDiv.innerHTML = '';
-  opts.forEach(o => {
-    const btn = document.createElement('button');
-    btn.className = 'chat-opt';
-    btn.textContent = o;
-    btn.onclick = () => pickOption(o);
-    optDiv.appendChild(btn);
-  });
-}
-
-function pickOption(text) {
-  document.getElementById('chatOptions').innerHTML = '';
-  userMsg(text);
-  chatState.data['q' + chatState.step] = text;
-  chatState.step++;
-  if (chatState.step < flow.length) {
-    setTimeout(() => {
-      botMsg(flow[chatState.step].bot);
-      setTimeout(() => showOptions(flow[chatState.step].options), 900 + Math.random() * 300);
-    }, 200);
-  } else {
-    showEstimate();
-  }
-}
-
-function sendUserMsg() {
-  const inp = document.getElementById('chatInput');
-  const val = inp.value.trim();
-  if (!val) return;
-  inp.value = '';
-  userMsg(val);
-  chatState.data['q' + chatState.step] = val;
-  chatState.step++;
-  if (chatState.step < flow.length) {
-    setTimeout(() => {
-      botMsg(flow[chatState.step].bot);
-      setTimeout(() => showOptions(flow[chatState.step].options), 900);
-    }, 300);
-  } else {
-    showEstimate();
-  }
-}
-
-function showEstimate() {
-  // Simple estimate logic based on answers
-  const d = chatState.data;
-  let base = 15000;
-  const proj = d.q0 || '';
-  const hoyde = d.q2 || '';
-  const lm = d.q3 || '';
-  const tid = d.q4 || '';
-  const service = d.q5 || '';
-
-  if (proj.includes('blokk') || proj.includes('Nærings')) base = 60000;
-  else if (proj.includes('enebolig')) base = 20000;
-  else if (proj.includes('Offentlig')) base = 80000;
-  else if (proj.includes('materiell')) base = 5000;
-
-  if (hoyde.includes('5+') || hoyde.includes('14')) base *= 2.2;
-  else if (hoyde.includes('3–4') || hoyde.includes('8–14')) base *= 1.5;
-  else if (hoyde.includes('2 etasje')) base *= 1.1;
-
-  if (lm.includes('50–100')) base *= 1.6;
-  else if (lm.includes('Over 100')) base *= 2.5;
-  else if (lm.includes('20–50')) base *= 1.2;
-
-  if (tid.includes('1–3 måneder')) base *= 1.8;
-  else if (tid.includes('Over 3')) base *= 2.8;
-  else if (tid.includes('2–4')) base *= 1.2;
-
-  if (service.includes('Bare utleie')) base *= 0.5;
-
-  const low = Math.round(base * 0.85 / 500) * 500;
-  const high = Math.round(base * 1.3 / 500) * 500;
-
-  const lowStr = low.toLocaleString('nb-NO') + ' kr';
-  const highStr = high.toLocaleString('nb-NO') + ' kr';
-
-  setTimeout(() => {
-    botMsg(`Takk! Basert på det du har fortalt meg, kan jeg gi deg et foreløpig estimat. Her er det viktig å vite at det endelige tilbudet avhenger av befaring — men dette gir en god pekepinn:`);
-    setTimeout(() => {
-      const msgs = document.getElementById('chatMessages');
-      const div = document.createElement('div');
-      div.className = 'msg bot';
-      div.style.maxWidth = '100%';
-      div.style.width = '100%';
-      div.innerHTML = `
-        <div class="estimate-box">
-          <div class="est-label">Estimert pris (ikke bindende)</div>
-          <div class="est-amount">${lowStr} – ${highStr}</div>
-          <div class="est-note">Inkl. montering og demontering. Ekskl. mva. Gjelder for Bergen/nærområde.<br>Prisene kan avvike basert på tilkomst, vær og spesielle krav.</div>
-        </div>`;
-      msgs.appendChild(div);
-      msgs.scrollTop = msgs.scrollHeight;
-
-      setTimeout(() => {
-        botMsg(`For å gi deg et eksakt tilbud, vil vi gjerne komme på en rask befaring — helt uforpliktende. Ønsker du at vi tar kontakt?`);
-        setTimeout(() => {
-          showOptions(["Ja, ring meg gjerne!", "Ja, send meg en e-post", "Jeg tar kontakt selv"]);
-        }, 800);
-      }, 600);
-    }, 900);
-  }, 300);
+function userMsg(txt){const m=document.getElementById('chatMsgs');const d=document.createElement('div');d.className='cmsg user';d.innerHTML=`<div class="cmsg-bubble">${txt}</div><div class="cmsg-time">${now()}</div>`;m.appendChild(d);m.scrollTop=m.scrollHeight}
+function showOpts(opts){const o=document.getElementById('chatOpts');o.innerHTML='';opts.forEach(op=>{const b=document.createElement('button');b.className='chat-opt';b.textContent=op;b.onclick=()=>pick(op);o.appendChild(b)})}
+function pick(txt){document.getElementById('chatOpts').innerHTML='';userMsg(txt);CS.data['q'+CS.step]=txt;CS.step++;if(CS.step<flow.length){setTimeout(()=>{botMsg(flow[CS.step].b);setTimeout(()=>showOpts(flow[CS.step].o),800)},200)}else{estimate()}}
+function sendMsg(){const i=document.getElementById('chatInp');const v=i.value.trim();if(!v)return;i.value='';userMsg(v);CS.data['q'+CS.step]=v;CS.step++;if(CS.step<flow.length){setTimeout(()=>{botMsg(flow[CS.step].b);setTimeout(()=>showOpts(flow[CS.step].o),800)},200)}else{estimate()}}
+function estimate(){
+  const d=CS.data;let b=15000;
+  const p=d.q0||'',h=d.q2||'',l=d.q3||'',t=d.q4||'',s=d.q5||'';
+  if(p.includes('blokk')||p.includes('Nærings')||p.includes('industri'))b=60000;
+  else if(p.includes('Offentlig'))b=80000;
+  else if(p.includes('Enebolig'))b=20000;
+  else if(p.includes('utleie'))b=5000;
+  if(h.includes('5+'))b*=2.2;else if(h.includes('3–4'))b*=1.5;else if(h.includes('2 et'))b*=1.1;
+  if(l.includes('50–100'))b*=1.6;else if(l.includes('> 100'))b*=2.5;else if(l.includes('20–50'))b*=1.2;
+  if(t.includes('1–3'))b*=1.8;else if(t.includes('Over 3'))b*=2.8;else if(t.includes('2–4'))b*=1.2;
+  if(s.includes('Bare utleie'))b*=0.5;
+  const lo=Math.round(b*0.85/500)*500,hi=Math.round(b*1.3/500)*500;
+  const ls=lo.toLocaleString('nb-NO')+' kr',hs=hi.toLocaleString('nb-NO')+' kr';
+  setTimeout(()=>{
+    botMsg('Takk! Her er et foreløpig estimat:');
+    setTimeout(()=>{
+      const m=document.getElementById('chatMsgs');
+      const div=document.createElement('div');div.className='cmsg bot';div.style.maxWidth='100%';div.style.width='100%';
+      div.innerHTML=`<div class="est-card"><div class="est-card-label">Estimert pris — ikke bindende</div><div class="est-card-amount">${ls} – ${hs}</div><div class="est-card-note">Inkl. montering og demontering. Ekskl. mva.<br>Endelig pris fastsettes etter befaring.</div></div>`;
+      m.appendChild(div);m.scrollTop=m.scrollHeight;
+      setTimeout(()=>{botMsg('For et eksakt tilbud kommer vi gjerne på befaring. Ønsker du at vi tar kontakt?');setTimeout(()=>showOpts(['Ja, ring meg gjerne','Ja, send e-post','Jeg tar kontakt selv']),800)},500);
+    },700);
+  },300);
 }
 </script>
 </body>
